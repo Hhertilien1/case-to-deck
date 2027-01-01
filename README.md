@@ -1,73 +1,84 @@
-# Case to Deck
+# AI Opportunity Finder and Case to Deck
 
-Turns a written business case into draft review slides, and checks every number against its source.
+Two small tools that put AI to work on everyday office tasks, and keep a person in charge of the decisions.
 
-## The problem
+| Tool | You give it | It gives you | Status |
+| --- | --- | --- | --- |
+| **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | Instructions written, AI connection next |
+| **Case to Deck** | A written business case | Draft review slides, with every number checked against the page | Simple reader works, slides to come |
 
-An employee writes a page asking for money. Their boss wants to see it as a few slides. Today someone
-copies the numbers across by hand, which is slow, and a wrong or missing number is easy to overlook.
+They're separate tools. Each one works without the other.
+
+## The AI Opportunity Finder
+
+**The problem:** people hear that AI can help, but it's hard to look at your own job and say where.
+
+Maria, a made-up employee, types:
+
+> I read each business case, copy the numbers into slides, check that the total is right, then decide if it's
+> ready for the boss.
+
+This is the kind of answer it's designed to give back:
+
+| Step | Who should do it |
+| --- | --- |
+| Read each business case | AI can do this |
+| Copy the numbers into slides | A tool can do this |
+| Check that the total is right | A tool can do this, because adding up doesn't need AI |
+| Decide if it's ready for the boss | Needs a person |
+
+**Still to ask Maria:** how often does this happen, how many people do it, and how long does it take?
+
+### Why not just ask an AI assistant?
+
+Someone asked me this, and for a one-time job, that's the right answer. A tool makes sense when many people
+repeat the same task, when every answer has to be checked the same way, or when private information is
+involved. So the finder starts with a verdict, and "don't build a tool, just ask AI" is one of them.
+
+## Case to Deck
+
+**The problem:** someone copies numbers from a written business case into slides by hand. It's slow, and a
+wrong or missing number is easy to overlook.
+
+It looks for 16 facts, such as total cost and payback period. When a number isn't in the page, it says
+**missing** instead of guessing:
+
+```
+Total investment        $49,500
+Annual savings          MISSING
+```
 
 ## My role
 
 I'm Herby King Hertilien. I directed this project and made the product decisions:
 
-- The page starts empty, so people upload their own case instead of landing on an example.
+- The two tools stay separate, so each can be used and explained on its own.
+- Pages start empty, so people bring their own work instead of landing on an example.
 - Saved projects stay out of the first version. A downloaded file is enough to start with.
 - It's written in plain JavaScript, to keep the setup small.
 - Every file is commented, so anyone can open it and follow what it does.
 
-I also tested the early prototype by hand, including a case with missing numbers, and ran the first version on
-my own computer. I used Claude, an AI assistant, to write most of the code, prototype
+I also tested the early Case to Deck prototype by hand, including a case with missing numbers, and ran the
+first version on my own computer. I used Claude, an AI assistant, to write most of the code, prototype
 included, under my direction.
-
-## How it will work
-
-1. **Read** the page and find the key facts, such as total cost and payback period.
-2. **Check** that each fact is really in the page, so a made-up number never reaches a slide.
-3. **Build** the draft slides.
-4. **Trace** anything missing back to the step that lost it.
-
-## What works so far
-
-- [x] A simple reader that finds facts on labelled lines (no AI)
-- [ ] An AI reader for pages written in full sentences
-- [ ] The check against the source
-- [ ] A web page that shows the case next to the slides
-- [ ] PowerPoint download
-- [ ] Tracing missing facts
-- [ ] Tests with known answers
 
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install yet.
 
-```
-npm run deck
-```
-
-To read a different page, give its path:
-
-```
-node src/cli.js cases/kitting.txt
-```
+| Command | What it does |
+| --- | --- |
+| `npm run finder` | Shows the message the finder will send to the AI about Maria's task |
+| `npm run deck` | Reads a practice business case and lists the facts it found |
 
 ## What is in each folder
 
-| Path | What it holds |
+| Folder | What it holds |
 | --- | --- |
-| `cases/` | Made-up business cases to practice on |
-| `src/case-to-deck/facts.js` | The list of 16 facts the tool looks for |
-| `src/case-to-deck/rules-reader.js` | The code that finds those facts in a page |
-| `src/case-to-deck/cli.js` | Runs the tool from the terminal |
-| `docs/` | Why and how it was built |
+| `src/finder/` | The AI Opportunity Finder |
+| `src/case-to-deck/` | Case to Deck |
+| `tasks/` | Made-up task descriptions for the finder |
+| `cases/` | Made-up business cases for Case to Deck |
+| `docs/` | [Proposal](docs/1-proposal.md), [requirements](docs/2-requirements.md), [design](docs/3-design.md) and [build log](docs/4-build-log.md) |
 
-## Documents
-
-1. [Proposal](docs/1-proposal.md): the problem and the idea
-2. [Requirements](docs/2-requirements.md): what the tool must do, and what is done
-3. [Design](docs/3-design.md): how the pieces fit together, and why
-4. [Build log](docs/4-build-log.md): what was built each day
-
-## Good to know
-
-- Every company, person and number in `cases/` is fictitious.
+Every company, person and number in the examples is fictitious.

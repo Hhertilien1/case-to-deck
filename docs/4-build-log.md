@@ -4,8 +4,8 @@ A short entry for each day of work: what was built, what was learned, and what c
 
 ## Before this repository
 
-In late December 2026 I tested a quick prototype of the idea by hand. I ran it on a case written in full sentences, on one with missing numbers, and on its "tough reviewer", which lists hard
-questions about a case.
+In late December 2026 I tested a quick prototype of Case to Deck by hand. I ran it on a case written in full
+sentences, on one with missing numbers, and on its "tough reviewer", which lists hard questions about a case.
 
 Using it gave me changes I wanted, such as starting empty instead of opening with an example. This repository
 rebuilds the tool from the start in small pieces.
@@ -19,10 +19,13 @@ rebuilds the tool from the start in small pieces.
 - A simple reader for labelled lines
 - A terminal command that prints what was found
 - The first version of these documents
+- A second tool, the AI Opportunity Finder: its instructions for the AI, and four made-up tasks with the
+  expected answers written down first
 
 **Decided**
 
 - Start empty, and let a person upload a case
+- Keep the two tools separate, each in its own folder
 - Leave saved projects out of the first version
 - Comment every file, and keep these documents next to the code
 
@@ -38,4 +41,5 @@ rebuilds the tool from the start in small pieces.
 
 **Next**
 
-- The AI reader, and the check that stops made-up numbers
+- Connect the finder to an AI model
+- The check that holds back anything the original words don't support

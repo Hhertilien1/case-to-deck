@@ -1,6 +1,46 @@
 # Proposal
 
-Written January 1, 2027.
+Written January 1, 2027. This covers two separate tools that share one project.
+
+# Tool 1: AI Opportunity Finder
+
+## The problem
+
+People are told to use AI at work, but it's hard to look at your own job and see where it fits. So a company
+can end up building a tool nobody needed, or trusting AI with a decision a person should make.
+
+## The idea
+
+An employee describes a task in their own words. The finder breaks it into steps and gives each one a label:
+
+- **AI can do this:** reading, sorting or writing ordinary language
+- **A tool can do this:** exact work like adding or counting, which plain code does better than AI
+- **Needs a person:** decisions and approvals
+
+Then it says whether a tool is worth building at all, asks about anything the person left out, and drafts a
+one-page plan.
+
+## Who it is for
+
+| Person | What they get |
+| --- | --- |
+| The employee who does the task | A clear picture of what could be taken off their plate, and what stays theirs |
+| The person who builds tools | A plan to start from, in the employee's own words |
+| The person who decides what to fund | A reason to build it, or a reason not to |
+
+## What it will not do
+
+- It won't build the tool. It writes the plan.
+- It won't hand a decision or an approval to AI.
+- It won't guess how often a task happens or how long it takes. It asks.
+
+## How we will know it works
+
+- Its answers match what a person wrote down beforehand for each practice task.
+- Every step it lists is backed by the employee's own words.
+- It says "just ask AI" when a tool would be a waste.
+
+# Tool 2: Case to Deck
 
 ## The problem
 
@@ -30,7 +70,7 @@ different ways. Ordinary code then checks the AI's work, because AI can state a 
 
 - It won't approve anything. A person still makes the decision.
 - It won't fill in a missing number with an estimate. It leaves a visible gap.
-- It won't use real company data. Every case in this project is made up.
+- It won't use real company data. Every example in this project is made up.
 
 ## How we will know it works
 

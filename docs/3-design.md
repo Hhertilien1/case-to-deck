@@ -2,6 +2,39 @@
 
 Written January 1, 2027. This describes how the pieces fit together. Pieces marked "planned" aren't built yet.
 
+The two tools have their own folders and don't depend on each other. What they will share is the connection to
+the AI and the check on its answers, because both need the same two things: a way to ask, and a way to make
+sure the answer is backed by the original words.
+
+# AI Opportunity Finder
+
+## The path a task takes
+
+```
+ the person's words  -->  AI  -->  checker  -->  verdict, steps and plan
+```
+
+| Piece | File | Job | Status |
+| --- | --- | --- | --- |
+| Instructions | `src/finder/instructions.js` | The message sent to the AI | Built |
+| Terminal command | `src/finder/cli.js` | Opens a task and shows the message | Built |
+| AI connection | to be added | Sends the message and gets the answer | Planned |
+| Checker | to be added | Confirms each step is backed by the person's words | Planned |
+| Web page | to be added | A place to type the task and read the answer | Planned |
+
+## Decisions, and why
+
+**Three labels instead of two.** "AI or person" leaves out a lot of work that needs neither. Adding up a column
+is a job for plain code, which is free and gives the same answer every time.
+
+**The verdict comes first.** Someone asked me why you'd build a tool when you can just ask an AI assistant.
+Sometimes you shouldn't build one, so the finder has to be able to say that.
+
+**Missing details become questions.** If the person doesn't say how often a task happens, the finder asks. A
+made-up number there would make the whole plan unreliable.
+
+# Case to Deck
+
 ## The path a number takes
 
 ```
@@ -16,9 +49,9 @@ possible to say which one.
 
 | Piece | File | Job | Status |
 | --- | --- | --- | --- |
-| Fact list | `src/facts.js` | Says which 16 facts to look for, and what each looks like | Built |
-| Simple reader | `src/readers/rules-reader.js` | Finds facts on labelled lines | Built |
-| Terminal command | `src/cli.js` | Runs the reader and prints the result | Built |
+| Fact list | `src/case-to-deck/facts.js` | Says which 16 facts to look for, and what each looks like | Built |
+| Simple reader | `src/case-to-deck/rules-reader.js` | Finds facts on labelled lines | Built |
+| Terminal command | `src/case-to-deck/cli.js` | Runs the reader and prints the result | Built |
 | AI reader | to be added | Finds facts in full sentences | Planned |
 | Checker | to be added | Confirms each fact is really in the page | Planned |
 | Web page | to be added | Shows the page and the slides side by side | Planned |
@@ -47,7 +80,7 @@ new case doesn't touch the last one.
 
 ## Known limits
 
-- The simple reader only knows the labels in `src/facts.js`. A new wording has to be added there.
+- The simple reader only knows the labels in `src/case-to-deck/facts.js`. A new wording has to be added there.
 - It can't read full sentences. That is the reason for the AI reader.
 - Checking that a number is in the page doesn't prove it is the right number for that slide. A person still
   has to look.
