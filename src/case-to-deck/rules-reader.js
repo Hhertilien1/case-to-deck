@@ -10,7 +10,7 @@
 //   "We expect to spend $49,500 in total." That is the job of the AI reader.
 // ============================================================================
 
-import { FACTS, VALUE_PATTERNS } from "../facts.js";
+import { FACTS, VALUE_PATTERNS } from "./facts.js";
 
 // ----------------------------------------------------------------------------
 // readWithRules - look for every fact in the page

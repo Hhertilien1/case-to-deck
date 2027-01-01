@@ -8,6 +8,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node src/cli.js cases/kitting.txt"
+    "deck": "node src/case-to-deck/cli.js cases/kitting.txt"
   }
 }

@@ -42,7 +42,7 @@ included, under my direction.
 You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install yet.
 
 ```
-npm start
+npm run deck
 ```
 
 To read a different page, give its path:
@@ -56,9 +56,9 @@ node src/cli.js cases/kitting.txt
 | Path | What it holds |
 | --- | --- |
 | `cases/` | Made-up business cases to practice on |
-| `src/facts.js` | The list of 16 facts the tool looks for |
-| `src/readers/` | The code that finds those facts in a page |
-| `src/cli.js` | Runs the tool from the terminal |
+| `src/case-to-deck/facts.js` | The list of 16 facts the tool looks for |
+| `src/case-to-deck/rules-reader.js` | The code that finds those facts in a page |
+| `src/case-to-deck/cli.js` | Runs the tool from the terminal |
 | `docs/` | Why and how it was built |
 
 ## Documents
