@@ -1,0 +1,1 @@
+When a supplier sends bad parts, I read the inspector's notes, sort the problem into one of our five categories, look up how many times that supplier has done it this year, and write them an email. My manager decides whether we stop buying from them. Three of us do this, about ten times a week.

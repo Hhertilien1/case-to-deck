@@ -1,0 +1,1 @@
+Every Friday, six of us each build the same parts report for our own line. We export the stock list, delete the columns nobody needs, add up what was used that week, and write two sentences about anything unusual. Then our supervisor reads it and decides what to reorder. It takes each of us about an hour.
