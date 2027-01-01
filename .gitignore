@@ -1,0 +1,7 @@
+# Files Git must never save.
+
+# Code other people wrote. It is large, and "npm install" downloads it again.
+node_modules/
+
+# Private settings, such as the AI key. Anyone who has the key can spend money with it.
+.env

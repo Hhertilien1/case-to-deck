@@ -1,0 +1,13 @@
+{
+  "name": "case-to-deck",
+  "version": "0.1.0",
+  "description": "Turns a written business case into draft review slides, and checks every number against its source.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/cli.js cases/kitting.txt"
+  }
+}
