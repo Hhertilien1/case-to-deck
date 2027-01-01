@@ -1,0 +1,26 @@
+Business case: Mobile kitting carts for cable assembly
+Owner: Luis Ferrand, Production Control
+Company: Larkspur Avionics (fictitious)
+
+Problem: Assemblers leave their benches several times a shift to collect parts, and incomplete kits stop work.
+
+Costs
+Equipment: $34,000
+Installation labor: $8,500
+Training: $2,500
+Contingency: $4,500
+Total investment: $49,500
+
+Return
+Annual savings: To be confirmed by Finance
+Payback period: Not calculated until savings are confirmed
+Hours saved per month: 95 hours
+
+Schedule
+Start date: April 5, 2027
+Completion date: May 28, 2027
+
+Main risk: Carts may crowd the aisle during shift change.
+Mitigation: Mark parking spots and trial two carts before buying the rest.
+
+Decision requested: Approve a two-cart trial.
