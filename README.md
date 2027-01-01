@@ -46,6 +46,14 @@ node src/cli.js cases/kitting.txt
 | `src/facts.js` | The list of 16 facts the tool looks for |
 | `src/readers/` | The code that finds those facts in a page |
 | `src/cli.js` | Runs the tool from the terminal |
+| `docs/` | Why and how it was built |
+
+## Documents
+
+1. [Proposal](docs/1-proposal.md): the problem and the idea
+2. [Requirements](docs/2-requirements.md): what the tool must do, and what is done
+3. [Design](docs/3-design.md): how the pieces fit together, and why
+4. [Build log](docs/4-build-log.md): what was built each day
 
 ## Good to know
 

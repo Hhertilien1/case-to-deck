@@ -1,0 +1,33 @@
+# Requirements
+
+Written January 1, 2027. This is the list of what the tool must do. Each item gets ticked when it works.
+
+## What the tool must do
+
+| # | Requirement | Done |
+| --- | --- | --- |
+| R1 | Read a business case from a text file | Yes |
+| R2 | Look for 16 facts, such as total investment, payback period and main risk | Yes |
+| R3 | Find facts on lines written as "Label: value", without AI | Yes |
+| R4 | Accept different labels for the same fact, such as "Annual savings" and "Yearly benefit" | Yes |
+| R5 | Keep the line each fact came from, so a person can check it | Yes |
+| R6 | Report a fact as missing instead of guessing | Yes |
+| R7 | Use AI to find facts in pages written in full sentences | No |
+| R8 | Reject any AI answer that isn't backed up by the page | No |
+| R9 | Show the page next to the draft slides in a browser, starting empty | No |
+| R10 | Download the slides as a PowerPoint file | No |
+| R11 | For each missing fact, say whether the page, the instructions or the slide template lost it | No |
+| R12 | Warn when the cost lines don't add up to the stated total | No |
+| R13 | Score the tool against practice pages with known answers | No |
+
+## Rules it must follow
+
+- **Privacy:** only made-up cases are used. Real ones would need an AI service the company has approved.
+- **Security:** the AI key stays in a private file that is never saved to GitHub.
+- **Honesty:** every slide says it is a draft for a person to review.
+- **Readable code:** every file starts by saying what it is for, and comments explain each step.
+
+## Left out on purpose
+
+- User accounts and saved projects. A downloaded file is enough for a first version.
+- Changing the page's numbers. If a total looks wrong, the tool warns and a person decides.
