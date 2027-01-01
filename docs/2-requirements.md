@@ -14,7 +14,7 @@ Written January 1, 2027. This is the list of what the tool must do. Each item ge
 | R6 | Report a fact as missing instead of guessing | Yes |
 | R7 | Use AI to find facts in pages written in full sentences | No |
 | R8 | Reject any AI answer that isn't backed up by the page | No |
-| R9 | Show the page next to the draft slides in a browser, starting empty | No |
+| R9 | Start empty in a browser, let a person upload a Word or text file, and show it next to the draft slides | No |
 | R10 | Download the slides as a PowerPoint file | No |
 | R11 | For each missing fact, say whether the page, the instructions or the slide template lost it | No |
 | R12 | Warn when the cost lines don't add up to the stated total | No |

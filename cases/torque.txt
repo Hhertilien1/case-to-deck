@@ -1,0 +1,11 @@
+Business case: Connected torque tools for final assembly
+
+The owner of this request is Renee Castellano in Final Assembly at Larkspur Avionics, a fictitious company. The problem is that torque values are written down by hand, so a missed entry is only noticed at final inspection.
+
+We expect to spend $57,000 on equipment. On top of that, installation labor comes to $9,000 and training adds $4,000. We are holding $7,000 as contingency, which brings the total investment to $77,000.
+
+Finance has confirmed annual savings of $84,000, giving a payback period of 11 months. Supervisors put the hours saved per month at 160 hours.
+
+The start date is April 12, 2027 and the completion date is September 3, 2027. The main risk is that the wireless signal is weak at two benches. Our mitigation is to survey the signal and add an access point first.
+
+The decision requested is to approve the purchase of twelve tools.

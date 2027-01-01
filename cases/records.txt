@@ -1,0 +1,26 @@
+Business case: Scanning paper build records
+Sponsor: Priya Natarajan, Quality
+Company: Larkspur Avionics (fictitious)
+
+Current situation: Finding a build record for a customer question means searching paper folders in two buildings.
+
+Funding
+Hardware: $41,000
+Setup labor: $12,000
+Staff instruction: $3,000
+Reserve: $5,600
+Capital request: $61,600
+
+Value
+Yearly benefit: $52,800
+Break-even: 14 months
+Monthly time returned: 100 hours
+
+Timeline
+Kickoff: February 15, 2027
+Go-live: July 30, 2027
+
+Biggest concern: Older records may scan poorly and need retyping.
+Risk response: Scan a sample of 200 old records before committing.
+
+Approval sought: Fund the scanner and the sample test.

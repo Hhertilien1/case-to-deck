@@ -1,0 +1,26 @@
+Business case: Calibration due-date tracking
+Owner: Marcus Oyelaran, Test Engineering
+Company: Larkspur Avionics (fictitious)
+
+Problem: Due dates for test equipment live in three spreadsheets, and overdue items are found by accident.
+
+Costs
+Equipment: $48,000
+Installation labor: $14,500
+Training: $3,500
+Contingency: $5,500
+Total investment: $75,100
+
+Return
+Annual savings: $66,000
+Payback period: 13 months
+Hours saved per month: 125 hours
+
+Schedule
+Start date: March 15, 2027
+Completion date: August 13, 2027
+
+Main risk: Old spreadsheet dates may be wrong when they are moved over.
+Mitigation: Check every imported date against the sticker on the equipment.
+
+Decision requested: Approve funding and name one owner for the data.

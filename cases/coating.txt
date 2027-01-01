@@ -1,0 +1,26 @@
+Business case: Automated coating inspection station
+Owner: Dana Whitlock, Manufacturing Engineering
+Company: Larkspur Avionics (fictitious)
+
+Problem: Inspectors check every coated circuit board by eye under UV light, which slows the line and gives different results from shift to shift.
+
+Costs
+Equipment: $96,000
+Installation labor: $22,000
+Training: $6,000
+Contingency: $12,000
+Total investment: $136,000
+
+Return
+Annual savings: $102,000
+Payback period: 16 months
+Hours saved per month: 180 hours
+
+Schedule
+Start date: March 1, 2027
+Completion date: June 25, 2027
+
+Main risk: The camera may reject good boards until its settings are tuned.
+Mitigation: Run the station beside manual inspection for the first four weeks.
+
+Decision requested: Approve the purchase in the first quarter.
