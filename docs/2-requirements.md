@@ -8,13 +8,13 @@ Written January 1, 2027. This is the list of what each tool must do. An item is 
 | --- | --- | --- |
 | F1 | Read a task described in someone's own words | Yes |
 | F2 | Have written instructions for the AI that anyone can read and change | Yes |
-| F3 | Send the task to an AI model and get an answer back | No |
+| F3 | Get an answer from the AI through the user's own Claude account, with no API key required | No |
 | F4 | Break the task into steps, labeled AI, tool or person | No |
 | F5 | Show the employee's own words behind every step, and reject a step that has none | No |
 | F6 | Start with a verdict: build a tool, just ask AI, or can't decide yet | No |
 | F7 | List what the employee left out, as questions | No |
 | F8 | Draft a one-page plan for the tool | No |
-| F9 | Work in a browser, starting empty | No |
+| F9 | Work on a private web page that starts empty | No |
 | F10 | Be scored against practice tasks with answers written beforehand | No |
 
 ## What Case to Deck must do
@@ -38,11 +38,13 @@ Written January 1, 2027. This is the list of what each tool must do. An item is 
 ## Rules it must follow
 
 - **Privacy:** only made-up examples are used. Real ones would need an AI service the company has approved.
-- **Security:** the AI key stays in a private file that is never saved to GitHub.
+- **Security:** no API key is required. If someone adds their own, it stays in a private file that is never
+  saved to GitHub.
 - **Honesty:** every result says it is a draft for a person to review.
 - **Readable code:** every file starts by saying what it is for, and comments explain each step.
 
 ## Left out on purpose
 
+- Release to the public. This is a demonstration project.
 - User accounts and saved projects. A downloaded file is enough for a first version.
 - Changing the page's numbers. If a total looks wrong, the tool warns and a person decides.

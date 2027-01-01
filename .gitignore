@@ -3,5 +3,5 @@
 # Code other people wrote. It is large, and "npm install" downloads it again.
 node_modules/
 
-# Private settings, such as the AI key. Anyone who has the key can spend money with it.
+# Private settings. No AI key is required, but if you add your own, it goes here and stays private.
 .env

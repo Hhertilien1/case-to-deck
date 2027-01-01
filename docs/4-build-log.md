@@ -25,14 +25,14 @@ rebuilds the tool from the start in small pieces.
 **Decided**
 
 - Start empty, and let a person upload a case
-- Keep the two tools separate, each in its own folder
+- Make the AI Opportunity Finder the main tool, and keep Case to Deck separate in its own folder
+- Run the AI on a hosted page through the user's own Claude account, so no paid API key is needed
 - Leave saved projects out of the first version
 - Comment every file, and keep these documents next to the code
 
 **Checked**
 
-- I ran it on my own Windows computer and got the same result as the first test.
-
+- I ran Case to Deck on my own Windows computer and got the same result as the first test.
 - On the kitting carts page, the reader finds 14 of 16 facts. The other two, annual savings and payback
   period, really aren't there. The page says they are waiting on Finance, so "missing" is the right answer.
 - On the torque tools page, which is written in full sentences, it finds only 1 of 16. That shows why an AI
@@ -41,5 +41,5 @@ rebuilds the tool from the start in small pieces.
 
 **Next**
 
-- Connect the finder to an AI model
+- Get real answers from the AI on a first version of the page
 - The check that holds back anything the original words don't support

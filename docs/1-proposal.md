@@ -1,6 +1,10 @@
 # Proposal
 
-Written January 1, 2027. This covers two separate tools that share one project.
+Written January 1, 2027. This covers two separate tools that share one project. The AI
+Opportunity Finder is the main one, and Case to Deck is the smaller second one.
+
+This is a demonstration, not a product for public use. It shows how AI can be put inside an everyday office
+tool while a person keeps the decisions.
 
 # Tool 1: AI Opportunity Finder
 
@@ -17,8 +21,8 @@ An employee describes a task in their own words. The finder breaks it into steps
 - **A tool can do this:** exact work like adding or counting, which plain code does better than AI
 - **Needs a person:** decisions and approvals
 
-Then it says whether a tool is worth building at all, asks about anything the person left out, and drafts a
-one-page plan.
+It also asks about anything the person left out and drafts a one-page plan. The plan opens with a verdict:
+build a tool, don't build one and just ask AI, or can't decide yet.
 
 ## Who it is for
 

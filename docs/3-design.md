@@ -18,7 +18,7 @@ sure the answer is backed by the original words.
 | --- | --- | --- | --- |
 | Instructions | `src/finder/instructions.js` | The message sent to the AI | Built |
 | Terminal command | `src/finder/cli.js` | Opens a task and shows the message | Built |
-| AI connection | to be added | Sends the message and gets the answer | Planned |
+| AI connection | to be added | Sends the message through the user's Claude account and gets the answer | Planned |
 | Checker | to be added | Confirms each step is backed by the person's words | Planned |
 | Web page | to be added | A place to type the task and read the answer | Planned |
 
@@ -29,6 +29,11 @@ is a job for plain code, which is free and gives the same answer every time.
 
 **The verdict comes first.** Someone asked me why you'd build a tool when you can just ask an AI assistant.
 Sometimes you shouldn't build one, so the finder has to be able to say that.
+
+**No API key needed.** An API key is a paid password that lets code talk to an AI. I didn't want the project to
+depend on one, so the AI will run on a private page hosted on claude.ai, through the account of whoever is
+using it. The catch is that the AI only works on that page. The code on GitHub can be read and partly run from
+the terminal, but it can't get AI answers by itself.
 
 **Missing details become questions.** If the person doesn't say how often a task happens, the finder asks. A
 made-up number there would make the whole plan unreliable.

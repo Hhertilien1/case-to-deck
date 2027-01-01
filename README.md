@@ -4,10 +4,12 @@ Two small tools that put AI to work on everyday office tasks, and keep a person 
 
 | Tool | You give it | It gives you | Status |
 | --- | --- | --- | --- |
-| **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | Instructions written, AI connection next |
+| **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | Instructions written, AI answers next |
 | **Case to Deck** | A written business case | Draft review slides, with every number checked against the page | Simple reader works, slides to come |
 
-They're separate tools. Each one works without the other.
+The finder is the main tool. Case to Deck is a smaller, separate one, and each works without the other.
+
+This is a demonstration project, not a product for public use.
 
 ## The AI Opportunity Finder
 
@@ -48,10 +50,17 @@ Total investment        $49,500
 Annual savings          MISSING
 ```
 
+## How the AI will run
+
+The tools will open as a private web page hosted on claude.ai. When someone presses the button, the AI runs
+through the Claude account they're already signed in to, so there is no API key to buy or store. That page is
+the next thing to be built.
+
 ## My role
 
 I'm Herby King Hertilien. I directed this project and made the product decisions:
 
+- The project doesn't depend on a paid API key.
 - The two tools stay separate, so each can be used and explained on its own.
 - Pages start empty, so people bring their own work instead of landing on an example.
 - Saved projects stay out of the first version. A downloaded file is enough to start with.
