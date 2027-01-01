@@ -4,8 +4,7 @@ A short entry for each day of work: what was built, what was learned, and what c
 
 ## Before this repository
 
-In late December 2026 I had Claude make a quick prototype of the idea, and I tested it by hand. I ran it on a
-case written in full sentences, on one with missing numbers, and on its "tough reviewer", which lists hard
+In late December 2026 I tested a quick prototype of the idea by hand. I ran it on a case written in full sentences, on one with missing numbers, and on its "tough reviewer", which lists hard
 questions about a case.
 
 Using it gave me changes I wanted, such as starting empty instead of opening with an example. This repository

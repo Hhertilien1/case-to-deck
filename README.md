@@ -17,7 +17,8 @@ I'm Herby King Hertilien. I directed this project and made the product decisions
 - Every file is commented, so anyone can open it and follow what it does.
 
 I also tested the early prototype by hand, including a case with missing numbers, and ran the first version on
-my own computer. I used Claude, an AI assistant, to write most of the code under my direction.
+my own computer. I used Claude, an AI assistant, to write most of the code, prototype
+included, under my direction.
 
 ## How it will work
 
