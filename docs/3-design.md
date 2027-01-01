@@ -36,7 +36,14 @@ then look for that line in the page, and a person can too.
 **"Not found" is a real answer.** When there is no value, the reader gives back `null`, which is code for
 "nothing". A gap on a slide is safer than a number nobody can explain.
 
-**Plain JavaScript.** One language covers the reading, the checking and the web page, with very little setup.
+**Plain JavaScript.** I chose one language for the reading, the checking and the web page, because it needs
+very little setup.
+
+**The page starts empty.** The prototype always opened with an example already loaded. I wanted mine to open
+blank, so a person uploads their own case, the way an employee would.
+
+**No saved projects yet.** I left these out of the first version. Each download is its own file, so starting a
+new case doesn't touch the last one.
 
 ## Known limits
 

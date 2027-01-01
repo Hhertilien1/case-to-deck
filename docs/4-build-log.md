@@ -4,8 +4,12 @@ A short entry for each day of work: what was built, what was learned, and what c
 
 ## Before this repository
 
-The idea was first tried out as a quick prototype made with Claude in late December 2026. This repository
-rebuilds it from the start in small pieces, so that each part is understood and explained.
+In late December 2026 I had Claude make a quick prototype of the idea, and I tested it by hand. I ran it on a
+case written in full sentences, on one with missing numbers, and on its "tough reviewer", which lists hard
+questions about a case.
+
+Using it gave me changes I wanted, such as starting empty instead of opening with an example. This repository
+rebuilds the tool from the start in small pieces.
 
 ## January 1, 2027
 
@@ -17,7 +21,15 @@ rebuilds it from the start in small pieces, so that each part is understood and 
 - A terminal command that prints what was found
 - The first version of these documents
 
+**Decided**
+
+- Start empty, and let a person upload a case
+- Leave saved projects out of the first version
+- Comment every file, and keep these documents next to the code
+
 **Checked**
+
+- I ran it on my own Windows computer and got the same result as the first test.
 
 - On the kitting carts page, the reader finds 14 of 16 facts. The other two, annual savings and payback
   period, really aren't there. The page says they are waiting on Finance, so "missing" is the right answer.

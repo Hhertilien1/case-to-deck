@@ -7,6 +7,18 @@ Turns a written business case into draft review slides, and checks every number 
 An employee writes a page asking for money. Their boss wants to see it as a few slides. Today someone
 copies the numbers across by hand, which is slow, and a wrong or missing number is easy to overlook.
 
+## My role
+
+I'm Herby King Hertilien. I directed this project and made the product decisions:
+
+- The page starts empty, so people upload their own case instead of landing on an example.
+- Saved projects stay out of the first version. A downloaded file is enough to start with.
+- It's written in plain JavaScript, to keep the setup small.
+- Every file is commented, so anyone can open it and follow what it does.
+
+I also tested the early prototype by hand, including a case with missing numbers, and ran the first version on
+my own computer. I used Claude, an AI assistant, to write most of the code under my direction.
+
 ## How it will work
 
 1. **Read** the page and find the key facts, such as total cost and payback period.
@@ -58,4 +70,3 @@ node src/cli.js cases/kitting.txt
 ## Good to know
 
 - Every company, person and number in `cases/` is fictitious.
-- Built with help from Claude, an AI assistant.
