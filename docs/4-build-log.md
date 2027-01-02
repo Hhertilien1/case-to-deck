@@ -66,6 +66,8 @@ rebuilds the tool from the start in small pieces.
 - Case to Deck's own tab on the page: upload a case, get five draft slides beside it, and click a fact to see
   the line it came from
 - The first automatic tests, which run with `npm test`
+- Two features I had used in the prototype and missed in the new version: an explanation of where each missing fact
+  got lost, and the PowerPoint download
 
 **Checked**
 
@@ -75,7 +77,10 @@ rebuilds the tool from the start in small pieces.
 - With a pretend AI, a number that isn't in the page is held back. So is part of a bigger number, such as $6,000
   taken from $6,000,000.
 - Found and fixed: the simple reader cut "$1.2 million" down to "$1".
-- Not checked yet: the new AI reader with the real AI.
+- On the kitting case, savings and payback are traced to the business case, and the line "To be confirmed by Finance"
+  lights up. On the torque case without AI, the 15 missing facts are traced to the reading.
+- The PowerPoint files were opened in LibreOffice, and every slide came out right.
+- Not checked yet: the new AI reader with the real AI, and the download in PowerPoint itself.
 
 **Next**
 

@@ -54,7 +54,10 @@ On the page, a person opens a Word file and gets draft slides beside the busines
 
 - Click any fact on a slide, and the line it came from lights up in the business case.
 - If the costs don't add up to the stated total, a warning says so. The tool never changes the number.
+- For every missing fact, it says where it got lost: it was never in the business case, the reader missed it, or
+  the slides have no place for it.
 - The last slide lists what still has to be settled before the review.
+- The slides download as a PowerPoint file. The speaker notes say where each fact came from.
 - "Try it without AI" runs a simpler reader, which shows what the AI adds.
 
 ## How both tools keep the AI honest
@@ -110,6 +113,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 | `src/shared/` | The AI connection and the source check |
 | `index.html`, `src/page/` | The web page |
 | `test/` | The tests |
+| `lib/` | The one piece of outside code, a free library that writes PowerPoint files |
 | `tasks/` | Made-up task descriptions for the finder |
 | `cases/` | Made-up business cases for Case to Deck |
 | `docs/` | [Proposal](docs/1-proposal.md), [requirements](docs/2-requirements.md), [design](docs/3-design.md) and [build log](docs/4-build-log.md) |

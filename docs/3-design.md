@@ -71,7 +71,8 @@ possible to say which one.
 | Arithmetic check | `src/case-to-deck/check-sums.js` | Warns when the total, the payback period or the dates don't agree | Built |
 | Slide template | `src/case-to-deck/slides.js` | Says which fact goes on which slide | Built |
 | Web page | `index.html`, `src/page/deck-page.js` | Shows the page and the slides side by side | Built |
-| Tracer | to be added | Names the step that lost a fact | Planned |
+| Tracer | `src/case-to-deck/trace.js` | Names the place that lost a fact | Built |
+| PowerPoint maker | `src/case-to-deck/powerpoint.js` | Draws the same slides in a .pptx file | Built |
 
 ## Decisions, and why
 
@@ -87,6 +88,12 @@ then look for that line in the page, and a person can too.
 
 **Table rows become labelled lines.** In a Word file, costs are usually in a table. A row with "Equipment" and
 "$48,000" becomes "Equipment: $48,000", so both readers can understand it.
+
+**The tracer searches on its own.** To tell "the page never said it" from "the reader missed it", the tracer looks
+through the page again without the reader's answer. If it finds a line with the fact, the reader is to blame.
+
+**One outside library.** Writing a PowerPoint file by hand would take longer than the rest of the tool. So that
+part uses PptxGenJS, a free library kept in `lib/`. Everything else is written for this project.
 
 **It warns, but never corrects.** When the costs don't add up, the tool can't know if the total is wrong or one
 of the lines is. So it shows both numbers and leaves the choice to a person.

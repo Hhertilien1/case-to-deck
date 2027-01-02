@@ -30,8 +30,8 @@ Written January 1, 2027. Updated January 2, 2027. This is the list of what each 
 | R7 | Use AI to find facts in pages written in full sentences | Yes |
 | R8 | Reject any AI answer that isn't backed up by the page | Yes |
 | R9 | Start empty in a browser, let a person upload a Word or text file, and show it next to the draft slides | Yes |
-| R10 | Download the slides as a PowerPoint file | No |
-| R11 | For each missing fact, say whether the page, the instructions or the slide template lost it | No |
+| R10 | Download the slides as a PowerPoint file | Yes |
+| R11 | For each missing fact, say whether the page, the instructions or the slide template lost it | Yes |
 | R12 | Warn when the cost lines don't add up to the stated total | Yes |
 | R13 | Score the tool against practice pages with known answers | No |
 
