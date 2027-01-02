@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "test": "node --test",
     "page": "npx --yes http-server . -p 8080 -c-1",
     "finder": "node src/finder/cli.js tasks/maria.txt",
     "deck": "node src/case-to-deck/cli.js cases/kitting.txt"

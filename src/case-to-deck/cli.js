@@ -9,10 +9,12 @@
 // How to run it:
 //   npm run deck                         reads the practice case
 //   node src/cli.js path/to/a/page.txt   reads any page you choose
+//   node src/cli.js path/to/a/case.docx  reads a Word file
 // ============================================================================
 
 import { readFileSync } from "node:fs"; // Node's built-in tool for opening files
 import { FACTS } from "./facts.js";
+import { openFile } from "./open-file.js";
 import { readWithRules } from "./rules-reader.js";
 
 // --- Step 1: find out which page to read -----------------------------------
@@ -26,11 +28,19 @@ if (!path) {
 }
 
 // --- Step 2: open the page --------------------------------------------------
-let caseText;
+let bytes;
 try {
-  caseText = readFileSync(path, "utf8"); // "utf8" means ordinary text
+  bytes = readFileSync(path); // the file's raw contents
 } catch {
   console.error(`I could not open "${path}". Check the spelling and the folder.`);
+  process.exit(1);
+}
+
+let caseText;
+try {
+  caseText = await openFile(path, bytes); // "await" means wait for the answer
+} catch (problem) {
+  console.error(problem.message);
   process.exit(1);
 }
 
