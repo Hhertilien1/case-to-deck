@@ -86,6 +86,14 @@ dd { margin: 0 0 12px; }
 .warning { background: var(--person); border-radius: 10px; padding: 16px 20px; margin-top: 20px; }
 .warning p { margin-top: 4px; }
 
+/* --- The list of missing facts --- */
+#gaps-box { border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-top: 20px; }
+#gaps-box summary { font-weight: 600; cursor: pointer; }
+#gaps h4 { margin: 18px 0 0; font-size: 16px; }
+#gaps ul { margin-top: 6px; }
+#gaps button { all: unset; cursor: pointer; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+#gaps button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
 /* --- The slides. Each one is as wide as its column, and "cqw" is 1% of that
        width, so the words grow and shrink with the slide. A slide gets taller
        if its words don't fit. Slides stay white on dark screens, like paper. --- */

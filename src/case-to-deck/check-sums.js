@@ -9,8 +9,6 @@
 //   never fixes a number. It can't know which one is wrong, so a person decides.
 // ============================================================================
 
-import { FACTS } from "./facts.js";
-
 const COST_LINES = ["equipment", "labor", "training", "contingency"];
 
 // ----------------------------------------------------------------------------
@@ -96,9 +94,4 @@ function monthsOf(fact) {
 
 function asMoney(number) {
   return "$" + Math.round(number).toLocaleString("en-US");
-}
-
-// The facts nobody could find, for the list on the last slide
-export function missingFacts(facts) {
-  return FACTS.filter((fact) => !facts[fact.id]);
 }

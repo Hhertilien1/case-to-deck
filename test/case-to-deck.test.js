@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { FACTS } from "../src/case-to-deck/facts.js";
 import { readWithRules } from "../src/case-to-deck/rules-reader.js";
 import { readWithAI } from "../src/case-to-deck/ai-reader.js";
-import { checkSums, missingFacts } from "../src/case-to-deck/check-sums.js";
+import { checkSums } from "../src/case-to-deck/check-sums.js";
 
 const open = (name) => readFileSync(new URL(`../cases/${name}.txt`, import.meta.url), "utf8");
 const torque = open("torque");
@@ -94,8 +94,4 @@ test("a payback period or dates that can't be right get a warning", () => {
   const facts = readWithRules("Total investment: $100,000\nAnnual savings: $50,000\nPayback period: 6 months\nStart date: May 5, 2027\nCompletion date: April 5, 2027");
   assert.deepEqual(checkSums(facts).map((w) => w.title), ["The payback period looks off", "The dates are out of order"]);
   assert.match(checkSums(facts)[0].text, /about 24 months/);
-});
-
-test("the kitting case is missing exactly two facts", () => {
-  assert.deepEqual(missingFacts(readWithRules(open("kitting"))).map((fact) => fact.id), ["savings", "payback"]);
 });

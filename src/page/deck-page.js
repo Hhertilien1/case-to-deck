@@ -8,11 +8,12 @@
 // ============================================================================
 
 import { readWithAI } from "../case-to-deck/ai-reader.js";
-import { amountOf, checkSums, missingFacts } from "../case-to-deck/check-sums.js";
+import { amountOf, checkSums } from "../case-to-deck/check-sums.js";
 import { FACTS } from "../case-to-deck/facts.js";
 import { openFile } from "../case-to-deck/open-file.js";
 import { readWithRules } from "../case-to-deck/rules-reader.js";
 import { SLIDES } from "../case-to-deck/slides.js";
+import { PLACES, traceMissing } from "../case-to-deck/trace.js";
 import { whereIs } from "../shared/source-check.js";
 import { get, make, scrollToPart, showMessage } from "./helpers.js";
 
@@ -20,6 +21,7 @@ import { get, make, scrollToPart, showMessage } from "./helpers.js";
 let ask = null;     // the connection to the AI, once there is one
 let caseText = "";  // the business case the slides were made from
 let facts = null;   // the facts on the slides, if there are any
+let gaps = [];      // the facts that are missing, and where each was lost
 
 const nameOf = Object.fromEntries(FACTS.map((fact) => [fact.id, fact.name]));
 
@@ -51,10 +53,10 @@ function textToRead() {
 // ----------------------------------------------------------------------------
 function showSlides(found, heldBack, howItWasRead) {
   facts = found;
-  const missing = missingFacts(facts);
+  gaps = traceMissing(facts, caseText);
   const warnings = checkSums(facts);
 
-  get("deck-title").textContent = `${FACTS.length - missing.length} of ${FACTS.length} facts found`;
+  get("deck-title").textContent = `${FACTS.length - gaps.length} of ${FACTS.length} facts found`;
   get("deck-reader").textContent = howItWasRead;
 
   // Warnings go above the slides, where they can't be missed
@@ -66,9 +68,10 @@ function showSlides(found, heldBack, howItWasRead) {
     })
   );
 
+  showGaps();
   get("case-view").textContent = caseText;
   get("case-view").scrollTop = 0;
-  get("slides").replaceChildren(...SLIDES.map(drawSlide), drawLastSlide(missing, warnings));
+  get("slides").replaceChildren(...SLIDES.map(drawSlide), drawLastSlide(warnings));
 
   get("deck-held").replaceChildren(...heldBack.map((note) => make("li", note)));
   get("deck-held-box").hidden = heldBack.length === 0;
@@ -79,13 +82,38 @@ function showSlides(found, heldBack, howItWasRead) {
 }
 
 // ----------------------------------------------------------------------------
+// showGaps - list the missing facts under the place each one was lost
+// ----------------------------------------------------------------------------
+function showGaps() {
+  get("gaps-box").hidden = gaps.length === 0;
+  get("gaps-box").open = gaps.length <= 4; // a long list starts closed
+  get("gaps-title").textContent = `Where the missing facts got lost (${gaps.length})`;
+
+  get("gaps").replaceChildren(
+    ...Object.entries(PLACES).flatMap(([place, heading]) => {
+      const here = gaps.filter((gap) => gap.place === place);
+      if (!here.length) return [];
+      const list = make("ul");
+      for (const gap of here) {
+        // With a line to look at, the name is a button that shows it
+        const name = make(gap.quote ? "button" : "strong", gap.name);
+        if (gap.quote) name.dataset.fact = gap.id;
+        const row = make("li");
+        row.append(name, `: ${gap.why}`);
+        list.append(row);
+      }
+      return [make("h4", heading), list];
+    })
+  );
+}
+
+// ----------------------------------------------------------------------------
 // DRAWING THE SLIDES
 // ----------------------------------------------------------------------------
 
 // One fact: a button if it was found, or a clear gap if it wasn't
 function drawFact(id, className = "") {
-  if (!facts[id]) return make("span", "Missing", "gap");
-  const button = make("button", facts[id].value, className);
+  const button = facts[id] ? make("button", facts[id].value, className) : make("button", "Missing", "gap");
   button.dataset.fact = id; // remembers which fact this button is for
   button.setAttribute("aria-pressed", "false");
   return button;
@@ -145,14 +173,14 @@ function drawCosts(ids) {
 }
 
 // The last slide: what to settle before anyone presents this
-function drawLastSlide(missing, warnings) {
+function drawLastSlide(warnings) {
   const slide = make("div", "", "slide last");
   slide.append(make("h4", "Before the review"));
 
   const list = make("ul");
   list.append(
     ...warnings.map((warning) => make("li", warning.title)),
-    ...missing.map((fact) => make("li", `Find out: ${fact.name.toLowerCase()}`))
+    ...gaps.map((gap) => make("li", `${gap.name}: ${PLACES[gap.place].toLowerCase()}`))
   );
   if (list.children.length) slide.append(list);
   else slide.append(make("p", "All the facts were found and the numbers agree. Compare each one with the business case before presenting."));
@@ -167,8 +195,16 @@ function showLine(id) {
     button.setAttribute("aria-pressed", button.dataset.fact === id);
   }
 
-  const place = whereIs(facts[id].quote, caseText);
-  if (!place) return;
+  // A missing fact may still have a line, such as "To be confirmed". If it has
+  // none, go to the explanation of where it was lost.
+  const quote = facts[id]?.quote ?? gaps.find((gap) => gap.id === id)?.quote;
+  const place = quote && whereIs(quote, caseText);
+  if (!place) {
+    get("case-view").textContent = caseText; // take the old highlight away
+    get("gaps-box").open = true;
+    scrollToPart(get("gaps-box"));
+    return;
+  }
   const [start, end] = place;
 
   // Put the case back in three pieces: before, the highlighted line, and after
@@ -244,11 +280,13 @@ get("clear-case").addEventListener("click", () => {
 // Changing the words makes the slides out of date, so take them away
 get("case-text").addEventListener("input", clearSlides);
 
-// Clicking a fact on any slide shows its line
-get("slides").addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-fact]");
-  if (button) showLine(button.dataset.fact);
-});
+// Clicking a fact on a slide, or in the list of missing ones, shows its line
+for (const place of ["slides", "gaps"]) {
+  get(place).addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-fact]");
+    if (button) showLine(button.dataset.fact);
+  });
+}
 
 // ----------------------------------------------------------------------------
 // START
