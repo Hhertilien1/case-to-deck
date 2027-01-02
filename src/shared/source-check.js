@@ -46,10 +46,8 @@ export function isBackedBy(quote, source) {
 
   // The quote has to start and end at whole words. Otherwise "art report"
   // would count as being inside "part reports".
-  const start = (" " + tidy(source) + " ").search(
-    new RegExp("(?<![a-z0-9])" + escapeForSearch(words) + "(?![a-z0-9])")
-  );
-  return start !== -1;
+  const pattern = new RegExp("(?<![a-z0-9])" + escapeForSearch(words) + "(?![a-z0-9])");
+  return pattern.test(tidy(source));
 }
 
 // Some characters, such as . and ?, mean something special in a search
