@@ -6,8 +6,9 @@
 //   plain code has compared it with the person's original words. There is no
 //   AI in this file, so it gives the same answer every time.
 //
-// Two checks:
+// What's inside:
 //   isBackedBy        - are these words really in the original?
+//   whereIs           - which part of the original are they?
 //   numbersNotInSource - did the AI use a number the person never gave?
 //
 // What it can't do:
@@ -56,6 +57,22 @@ export function isBackedBy(quote, source, fewestWords = 2) {
 // pattern. A backslash in front makes them ordinary again.
 function escapeForSearch(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// ----------------------------------------------------------------------------
+// whereIs - which part of the original do these words come from?
+//
+// The page uses this to highlight a line. It has to search the original text,
+// not the tidied one, or the highlight would land in the wrong place.
+//
+// Comes out: [start, end], counted in characters, or null if it isn't there
+// ----------------------------------------------------------------------------
+export function whereIs(quote, source) {
+  const words = tidy(quote).split(" ").map(escapeForSearch).join("\\s+");
+  if (!words) return null;
+  const pattern = words.replace(/'/g, "['\u2018\u2019]").replace(/"/g, '["\u201c\u201d]');
+  const match = new RegExp(pattern, "i").exec(source);
+  return match ? [match.index, match.index + match[0].length] : null;
 }
 
 // ----------------------------------------------------------------------------

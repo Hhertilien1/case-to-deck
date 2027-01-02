@@ -3,17 +3,32 @@
   index.html - WHAT IS ON THE PAGE
   This file holds the words, boxes and buttons. How they look is in
   src/page/style.css, and what they do is in src/page/page.js.
+
+  There are two tools on this page, and only one shows at a time:
+    finder-tool  the AI Opportunity Finder
+    deck-tool    Case to Deck
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>AI opportunity finder</title>
-<meta name="claude:search" content="A tool where a person describes a task they do at work and AI splits it into steps, showing which ones AI could do, which plain code could do, and which need a person. It starts with a verdict on whether a tool is worth building, lists questions about missing details and drafts a one-page plan. Deep green page with a large text box and coloured step labels. Also an AI readiness or workflow analysis tool.">
+<meta name="claude:search" content="A tool where a person describes a task they do at work and AI splits it into steps, showing which ones AI could do, which plain code could do, and which need a person. It starts with a verdict on whether a tool is worth building, lists questions about missing details and drafts a one-page plan. Deep green page with a large text box and coloured step labels. A second tool, Case to Deck, turns an uploaded business case in Word into draft review slides beside the original text and warns when costs do not add up.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="src/page/style.css">
 </head>
 <body>
+
+<!-- ===== CHOOSE A TOOL ===== -->
+<nav aria-label="Tools">
+  <div class="inner">
+    <button id="show-finder" aria-pressed="true">AI Opportunity Finder</button>
+    <button id="show-deck" aria-pressed="false">Case to Deck</button>
+  </div>
+</nav>
+
+<!-- ############ TOOL 1: AI OPPORTUNITY FINDER ############ -->
+<div id="finder-tool">
 
 <!-- ===== TOP: describe the task ===== -->
 <header class="band">
@@ -32,7 +47,7 @@
     </div>
 
     <!-- Messages such as "Claude is reading your task" appear here -->
-    <p id="message" role="status" aria-live="polite"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
   </div>
 </header>
 
@@ -73,6 +88,67 @@
     <p class="quiet">This is a draft written by AI. Every step is matched to your own words, but a person should read it before acting on it.</p>
   </div>
 </main>
+</div>
+
+<!-- ############ TOOL 2: CASE TO DECK ############ -->
+<div id="deck-tool" hidden>
+
+<!-- ===== TOP: bring in the business case ===== -->
+<header class="band">
+  <div class="inner">
+    <h1>Turn a business case into draft slides</h1>
+    <p>AI finds the facts. Plain code checks each one against your file and does the math.</p>
+
+    <!-- The real file picker is plain and hard to style, so it's hidden. The
+         button opens it. -->
+    <input id="case-file" type="file" accept=".docx,.txt" hidden>
+
+    <label for="case-text">Your business case</label>
+    <textarea id="case-text" rows="7" maxlength="40000" placeholder="Open a file, or paste the business case here"></textarea>
+
+    <div class="row">
+      <button id="open-file">Open a Word or text file</button>
+      <button id="make-slides" class="main">Make draft slides</button>
+      <button id="no-ai">Try it without AI</button>
+      <button id="clear-case">Clear the box</button>
+    </div>
+
+    <!-- Messages such as "Claude is reading the case" appear here -->
+    <p id="deck-message" class="message" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<!-- ===== BOTTOM: the slides. Hidden until there are some. ===== -->
+<main class="band" id="deck-result" hidden>
+  <div class="inner">
+    <h2 id="deck-title" tabindex="-1"></h2>
+    <p id="deck-reader"></p>
+
+    <!-- Numbers that don't agree with each other -->
+    <div id="warnings"></div>
+
+    <div class="beside">
+      <section>
+        <h3>The business case</h3>
+        <div id="case-view" tabindex="0" role="region" aria-label="The business case"></div>
+      </section>
+      <section>
+        <h3>Draft slides</h3>
+        <p class="quiet">Click anything on a slide to see the line it came from.</p>
+        <div id="slides"></div>
+      </section>
+    </div>
+
+    <section id="deck-held-box">
+      <h3>Held back</h3>
+      <p class="quiet">The AI also said these, but they didn't pass the check against the business case.</p>
+      <ul id="deck-held"></ul>
+    </section>
+
+    <p class="quiet">These slides are a draft. The check shows that a fact is in the business case, not that it's the right one. A person should read them first.</p>
+  </div>
+</main>
+</div>
 
 <script type="module" src="src/page/page.js"></script>
 </body>
