@@ -19,7 +19,7 @@ rebuilds the tool from the start in small pieces.
 - A simple reader for labelled lines
 - A terminal command that prints what was found
 - The first version of these documents
-- A second tool, the AI Opportunity Finder: its instructions for the AI, and four made-up tasks with the
+- A second tool, the AI Opportunity Finder: its instructions for the AI, and five made-up tasks with the
   expected answers written down first
 
 **Decided**

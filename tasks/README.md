@@ -12,3 +12,4 @@ a person expected, instead of being judged after the fact.
 | `parts-report` | A weekly report that six people build by hand | Build a tool. It's the same job every week for six people, and adding things up is a job for plain code. Reordering is the supervisor's call. |
 | `picnic-invite` | One email, written once | Don't build a tool. Just ask AI. |
 | `supplier-complaints` | Sorting and answering problems with parts | Build a tool. AI sorts the notes and drafts the email, plain code does the counting, and the manager decides about the supplier. |
+| `cabinet-shop` | Sorting a pile of job paperwork from four locations | Build a tool. AI reads the papers and matches them to jobs, and plain code lists what is due and what is missing. Calling the location and choosing what to build first stay with the cabinet maker. |
