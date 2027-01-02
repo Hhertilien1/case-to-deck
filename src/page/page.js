@@ -20,6 +20,10 @@ const get = (id) => document.getElementById(id);
 let ask = null;    // the connection to the AI, once there is one
 let answer = null; // the answer being shown, if any
 
+// The last line of every copied answer. It is also how the page notices when
+// an old answer has been pasted into the task box by mistake.
+const LAST_LINE = "Draft written by AI. A person should check it.";
+
 // ----------------------------------------------------------------------------
 // HELPERS
 // ----------------------------------------------------------------------------
@@ -102,7 +106,7 @@ function answerAsText() {
       if (answer.plan[part]) lines.push(`${heading}: ${answer.plan[part]}`);
     }
   }
-  lines.push("", "Draft written by AI. A person should check it.");
+  lines.push("", LAST_LINE);
   return lines.join("\n");
 }
 
@@ -116,6 +120,13 @@ get("find").addEventListener("click", async () => {
   if (!task.trim()) {
     say("Describe a task first.", true);
     get("task").focus();
+    return;
+  }
+
+  // An old answer in the box confuses the AI: it reads its own words as if the
+  // person had written them.
+  if (task.includes(LAST_LINE)) {
+    say("The box has an old answer in it. Press Clear the box, then describe your task.", true);
     return;
   }
 
@@ -134,7 +145,7 @@ get("find").addEventListener("click", async () => {
   }
 });
 
-// "Start over": back to an empty page
+// "Clear the box": back to an empty page
 get("clear").addEventListener("click", () => {
   get("task").value = "";
   get("example").value = "";

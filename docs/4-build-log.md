@@ -43,6 +43,11 @@ rebuilds the tool from the start in small pieces.
 - I ran the finder with the real AI for the first time, on Maria's task. The answer matched what was written
   down beforehand: can't decide yet, plain code checks the total, and the decision stays with Maria.
 - One thing to fix: it asked six follow-up questions, which is too many to answer. Now it asks four at most.
+- I added one line to Maria's task: "Twenty of us do this every week, and each one takes about an hour." The first
+  try still said "can't decide yet", and its reason was that the facts came "from a draft". Most likely, an
+  earlier answer had been pasted into the box along with the task.
+- I ran it again with a clean box, and it changed to "build a tool", with the twenty people as the reason.
+- Fix: the page now spots an old answer in the box and asks for it to be cleared before the AI sees it.
 - On the calibration page it finds all 16, but doesn't notice that the total is wrong. A check for that comes later.
 
 **Next**
