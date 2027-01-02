@@ -8,12 +8,12 @@ Written January 1, 2027. This is the list of what each tool must do. An item is 
 | --- | --- | --- |
 | F1 | Read a task described in someone's own words | Yes |
 | F2 | Have written instructions for the AI that anyone can read and change | Yes |
-| F3 | Get an answer from the AI through the user's own Claude account, with no API key required | Built, not yet tried with the real AI |
-| F4 | Break the task into steps, labeled AI, tool or person | Built, not yet tried with the real AI |
+| F3 | Get an answer from the AI through the user's own Claude account, with no API key required | Yes |
+| F4 | Break the task into steps, labeled AI, tool or person | Yes |
 | F5 | Show the employee's own words behind every step, and reject a step that has none | Yes |
-| F6 | Start with a verdict: build a tool, just ask AI, or can't decide yet | Built, not yet tried with the real AI |
-| F7 | List what the employee left out, as questions | Built, not yet tried with the real AI |
-| F8 | Draft a one-page plan for the tool | Built, not yet tried with the real AI |
+| F6 | Start with a verdict: build a tool, just ask AI, or can't decide yet | Yes |
+| F7 | List what the employee left out, as questions | Yes |
+| F8 | Draft a one-page plan for the tool | Yes |
 | F9 | Work on a private web page that starts empty | Yes |
 | F10 | Be scored against practice tasks with answers written beforehand | No |
 

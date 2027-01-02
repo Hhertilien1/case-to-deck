@@ -14,7 +14,7 @@
 // ============================================================================
 
 import { isBackedBy, numbersNotInSource } from "../shared/source-check.js";
-import { VERDICTS, WHO_DOES_IT } from "./instructions.js";
+import { MOST_QUESTIONS, VERDICTS, WHO_DOES_IT } from "./instructions.js";
 
 // Words that mean somebody is making a decision (rule 3)
 const DECISION = /\b(decid|approv|authoriz|sign(s|ed|ing)? off)/i;
@@ -92,7 +92,7 @@ export function readAnswer(answer, taskText) {
   const reason = allow(answer.reason, "The reason for the verdict");
 
   // --- What the person left out --------------------------------------------
-  const missing = (Array.isArray(answer.missing) ? answer.missing : []).map(clean).filter(Boolean);
+  const missing = (Array.isArray(answer.missing) ? answer.missing : []).map(clean).filter(Boolean).slice(0, MOST_QUESTIONS);
 
   // --- The plan ------------------------------------------------------------
   let plan = null;
