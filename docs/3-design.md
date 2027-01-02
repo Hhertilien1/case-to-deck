@@ -69,8 +69,9 @@ possible to say which one.
 | Instructions | `src/case-to-deck/instructions.js` | The message sent to the AI | Built |
 | AI reader and checker | `src/case-to-deck/ai-reader.js` | Finds facts in full sentences, then confirms each one is really in the page | Built |
 | Arithmetic check | `src/case-to-deck/check-sums.js` | Warns when the total, the payback period or the dates don't agree | Built |
-| Slide template | `src/case-to-deck/slides.js` | Says which fact goes on which slide | Built |
-| Web page | `index.html`, `src/page/deck-page.js` | Shows the page and the slides side by side | Built |
+| Slide template | `src/case-to-deck/slides.js` | Says which fact goes on which slide, and holds the colors | Built |
+| Slide drawing | `src/case-to-deck/draw-slides.js` | Decides where everything sits, and works out the calculated numbers | Built |
+| Web page | `index.html`, `src/page/deck-page.js`, `src/page/slide-view.js` | Shows the page and the slides side by side | Built |
 | Tracer | `src/case-to-deck/trace.js` | Names the place that lost a fact | Built |
 | PowerPoint maker | `src/case-to-deck/powerpoint.js` | Draws the same slides in a .pptx file | Built |
 
@@ -94,6 +95,13 @@ through the page again without the reader's answer. If it finds a line with the 
 
 **One outside library.** Writing a PowerPoint file by hand would take longer than the rest of the tool. So that
 part uses PptxGenJS, a free library kept in `lib/`. Everything else is written for this project.
+
+**Fuller slides, without made-up content.** The first slides were correct but plain, with too much empty space. The
+easy fix would be to have AI write more, but then nobody could trace it. So the space is filled with charts, a
+timeline and simple arithmetic on facts that passed the check. Those numbers are labeled "calculated", and the
+speaker notes show the working.
+
+**One drawing for two places.** The page and the PowerPoint file are drawn from the same list, so they match.
 
 **It warns, but never corrects.** When the costs don't add up, the tool can't know if the total is wrong or one
 of the lines is. So it shows both numbers and leaves the choice to a person.

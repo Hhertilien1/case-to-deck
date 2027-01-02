@@ -141,7 +141,11 @@
       <section>
         <h3>Draft slides</h3>
         <p class="quiet">Click anything on a slide to see its line in the business case.</p>
-        <button id="download">Download as PowerPoint</button>
+        <div class="deck-tools">
+          <button id="download">Download as PowerPoint</button>
+          <label for="theme">Slide colors</label>
+          <select id="theme"></select>
+        </div>
         <p id="download-message" class="quiet" role="status" aria-live="polite"></p>
         <div id="slides"></div>
       </section>

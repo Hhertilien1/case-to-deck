@@ -21,8 +21,29 @@ const COST_LINES = ["equipment", "labor", "training", "contingency"];
 //              facts, the ids of the facts it is about
 // ----------------------------------------------------------------------------
 export function checkSums(facts) {
-  return [checkTotal(facts), checkPayback(facts), checkDates(facts)].filter(Boolean);
+  return CHECKS.map((check) => check.run(facts)).filter((result) => result !== FINE && result !== CANT_TELL);
 }
+
+// ----------------------------------------------------------------------------
+// listChecks - every check and how it went, for the last slide
+// ----------------------------------------------------------------------------
+export function listChecks(facts) {
+  return CHECKS.map(({ name, run }) => {
+    const result = run(facts);
+    if (result === CANT_TELL) return { name, result: "Not checked" }; // a fact it needs is missing
+    return { name, result: result === FINE ? "Yes" : "No" };
+  });
+}
+
+// What a check gives back when there is no warning
+const FINE = "fine";
+const CANT_TELL = "can't tell";
+
+const CHECKS = [
+  { name: "The costs add up to the total", run: checkTotal },
+  { name: "The payback period fits the savings", run: checkPayback },
+  { name: "It finishes after it starts", run: checkDates },
+];
 
 // --- Check 1: do the cost lines add up to the total? ------------------------
 function checkTotal(facts) {
@@ -30,10 +51,10 @@ function checkTotal(facts) {
   const lines = COST_LINES.map((id) => amountOf(facts[id]));
 
   // With a line missing, the sum would be too low for an innocent reason
-  if (total === null || lines.includes(null)) return null;
+  if (total === null || lines.includes(null)) return CANT_TELL;
 
   const sum = lines.reduce((soFar, line) => soFar + line, 0); // add them all up
-  if (Math.abs(sum - total) < 1) return null;
+  if (Math.abs(sum - total) < 1) return FINE;
   return {
     title: "The costs don't add up",
     text: `The four cost lines come to ${asMoney(sum)}, but the business case says ${facts.total.value}. That is ${asMoney(Math.abs(sum - total))} apart. Ask the owner which is right, or if there is another cost.`,
@@ -48,10 +69,10 @@ function checkPayback(facts) {
   const total = amountOf(facts.total);
   const savings = amountOf(facts.savings);
   const stated = monthsOf(facts.payback);
-  if (total === null || !savings || stated === null) return null;
+  if (total === null || !savings || stated === null) return CANT_TELL;
 
   const expected = (total / savings) * 12;
-  if (Math.abs(expected - stated) <= 1) return null; // a month either way is just rounding
+  if (Math.abs(expected - stated) <= 1) return FINE; // a month either way is just rounding
   return {
     title: "The payback period looks off",
     text: `${facts.total.value} paid back by ${facts.savings.value} a year takes about ${Math.round(expected)} months, but the business case says ${facts.payback.value}.`,
@@ -64,7 +85,8 @@ function checkDates(facts) {
   const start = Date.parse(facts.start?.value);
   const finish = Date.parse(facts.finish?.value);
   // Date.parse gives NaN, "not a number", for something like "Q3 2027"
-  if (Number.isNaN(start) || Number.isNaN(finish) || finish >= start) return null;
+  if (Number.isNaN(start) || Number.isNaN(finish)) return CANT_TELL;
+  if (finish >= start) return FINE;
   return {
     title: "The dates are out of order",
     text: `It would finish on ${facts.finish.value}, before it starts on ${facts.start.value}.`,
@@ -86,12 +108,12 @@ export function amountOf(fact) {
 
 // "14 months" becomes 14, and "1.5 years" becomes 18. Anything less exact, such
 // as "a few months", becomes null and isn't checked.
-function monthsOf(fact) {
+export function monthsOf(fact) {
   const parts = fact?.value.match(/^(\d+(?:\.\d+)?)\s*(month|year)s?$/i);
   if (!parts) return null;
   return Number(parts[1]) * (parts[2].toLowerCase() === "year" ? 12 : 1);
 }
 
-function asMoney(number) {
+export function asMoney(number) {
   return "$" + Math.round(number).toLocaleString("en-US");
 }

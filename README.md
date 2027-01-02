@@ -57,7 +57,9 @@ On the page, a person opens a Word file and gets draft slides beside the busines
 - For every missing fact, it says where it got lost: it was never in the business case, the reader missed it, or
   the slides have no place for it.
 - The last slide lists what still has to be settled before the review.
-- The slides download as a PowerPoint file. The speaker notes say where each fact came from.
+- The slides include charts and a timeline. Anything worked out from the facts is labeled "calculated".
+- The slides download as a PowerPoint file, in a choice of four color sets. The speaker notes say where each fact
+  came from and how each calculated number was worked out.
 - "Try it without AI" runs a simpler reader, which shows what the AI adds.
 
 ## How both tools keep the AI honest

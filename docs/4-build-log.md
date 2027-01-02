@@ -80,10 +80,13 @@ rebuilds the tool from the start in small pieces.
 - On the kitting case, savings and payback are traced to the business case, and the line "To be confirmed by Finance"
   lights up. On the torque case without AI, the 15 missing facts are traced to the reading.
 - The PowerPoint files were opened in LibreOffice, and every slide came out right.
-- Not checked yet: the new AI reader with the real AI, and the download in PowerPoint itself.
+- I ran the torque tools case with the real AI. It found 16 of 16 facts, and the simple reader finds 1.
+- I opened the download in PowerPoint. It worked, but the slides looked plain and wasted a lot of space.
+- Fix: a new design with a cost chart, a payback chart, a timeline, a list of what was checked, and four color sets
+  to choose from. Every added number is calculated from facts that passed the check, and labeled that way.
 
 **Next**
 
-- Run Case to Deck with the real AI, starting with the torque tools case
+- Run the other four cases with the real AI
 - Run the other practice tasks with the real AI and compare them with the expected answers
 - Tests for the finder

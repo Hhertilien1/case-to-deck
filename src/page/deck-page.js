@@ -8,24 +8,25 @@
 // ============================================================================
 
 import { readWithAI } from "../case-to-deck/ai-reader.js";
-import { amountOf, checkSums } from "../case-to-deck/check-sums.js";
+import { checkSums } from "../case-to-deck/check-sums.js";
+import { drawSlides } from "../case-to-deck/draw-slides.js";
 import { FACTS } from "../case-to-deck/facts.js";
 import { openFile } from "../case-to-deck/open-file.js";
 import { makePowerPoint } from "../case-to-deck/powerpoint.js";
 import { readWithRules } from "../case-to-deck/rules-reader.js";
-import { SLIDES } from "../case-to-deck/slides.js";
+import { THEMES } from "../case-to-deck/slides.js";
 import { PLACES, traceMissing } from "../case-to-deck/trace.js";
 import { saveFile } from "../shared/save-file.js";
 import { whereIs } from "../shared/source-check.js";
 import { get, make, scrollToPart, showMessage } from "./helpers.js";
+import { slideOnPage } from "./slide-view.js";
 
 // What the page needs to remember
 let ask = null;     // the connection to the AI, once there is one
 let caseText = "";  // the business case the slides were made from
 let facts = null;   // the facts on the slides, if there are any
 let gaps = [];      // the facts that are missing, and where each was lost
-
-const nameOf = Object.fromEntries(FACTS.map((fact) => [fact.id, fact.name]));
+let slides = [];    // what is drawn on each slide
 
 // ----------------------------------------------------------------------------
 // HELPERS
@@ -74,7 +75,7 @@ function showSlides(found, heldBack, howItWasRead) {
   showGaps();
   get("case-view").textContent = caseText;
   get("case-view").scrollTop = 0;
-  get("slides").replaceChildren(...SLIDES.map(drawSlide), drawLastSlide(warnings));
+  showDeck();
 
   get("deck-held").replaceChildren(...heldBack.map((note) => make("li", note)));
   get("deck-held-box").hidden = heldBack.length === 0;
@@ -111,83 +112,12 @@ function showGaps() {
 }
 
 // ----------------------------------------------------------------------------
-// DRAWING THE SLIDES
+// showDeck - draw the slides in the chosen color
 // ----------------------------------------------------------------------------
-
-// One fact: a button if it was found, or a clear gap if it wasn't
-function drawFact(id, className = "") {
-  const button = facts[id] ? make("button", facts[id].value, className) : make("button", "Missing", "gap");
-  button.dataset.fact = id; // remembers which fact this button is for
-  button.setAttribute("aria-pressed", "false");
-  return button;
-}
-
-// The same, with its name in small letters above it
-function drawNamedFact(id, className) {
-  const part = make("div");
-  part.append(make("small", nameOf[id]), drawFact(id, className));
-  return part;
-}
-
-// Puts a finished slide in its frame, with the "draft" line at the bottom
-function frame(slide) {
-  slide.append(make("div", "Draft for a person to review", "foot"));
-  const outside = make("div", "", "slide-frame");
-  outside.append(slide);
-  return outside;
-}
-
-function drawSlide({ id, title, facts: ids }) {
-  const slide = make("div", "", `slide ${id}`);
-
-  if (id === "cover") {
-    // The cover's heading is the project's own title
-    const heading = make("h4");
-    heading.append(drawFact("title"));
-    slide.append(heading, ...ids.filter((fact) => fact !== "title").map((fact) => drawNamedFact(fact)));
-    return frame(slide);
-  }
-
-  slide.append(make("h4", title));
-  if (id === "cost") slide.append(drawCosts(ids.filter((fact) => fact !== "total")), drawNamedFact("total", "big"));
-  else {
-    // Short values, such as dates and money, sit side by side in large type.
-    // Sentences get a full line each.
-    const isSentence = (fact) => FACTS.find((f) => f.id === fact).type === "text";
-    const parts = make("div", "", "parts");
-    parts.append(...ids.filter((fact) => !isSentence(fact)).map((fact) => drawNamedFact(fact, "big")));
-    const sentences = ids.filter(isSentence).map((fact) => drawNamedFact(fact));
-    slide.append(...(id === "why" ? [...sentences, parts] : [parts, ...sentences]));
-  }
-  return frame(slide);
-}
-
-// One row for each cost: its name, a bar, and the amount. The biggest cost gets
-// the full-length bar, and the rest are measured against it.
-function drawCosts(ids) {
-  const biggest = Math.max(1, ...ids.map((id) => amountOf(facts[id]) ?? 0));
-  const rows = make("div", "", "costs");
-  for (const id of ids) {
-    const bar = make("div", "", "bar");
-    bar.style.width = `${((amountOf(facts[id]) ?? 0) / biggest) * 100}%`;
-    rows.append(make("div", nameOf[id]), bar, drawFact(id));
-  }
-  return rows;
-}
-
-// The last slide: what to settle before anyone presents this
-function drawLastSlide(warnings) {
-  const slide = make("div", "", "slide last");
-  slide.append(make("h4", "Before the review"));
-
-  const list = make("ul");
-  list.append(
-    ...warnings.map((warning) => make("li", warning.title)),
-    ...gaps.map((gap) => make("li", `${gap.name}: ${PLACES[gap.place].toLowerCase()}`))
-  );
-  if (list.children.length) slide.append(list);
-  else slide.append(make("p", "All the facts were found and the numbers agree. Compare each one with the business case before presenting."));
-  return frame(slide);
+function showDeck() {
+  const theme = THEMES[get("theme").value];
+  slides = drawSlides({ facts, gaps, warnings: checkSums(facts), theme });
+  get("slides").replaceChildren(...slides.map((slide) => slideOnPage(slide, theme)));
 }
 
 // ----------------------------------------------------------------------------
@@ -273,6 +203,14 @@ get("no-ai").addEventListener("click", () => {
   showSlides(readWithRules(text), [], "Read by plain code, with no AI. It only understands lines written like \u201cEquipment: $48,000\u201d.");
 });
 
+// The color menu. Choosing one redraws the slides, and the file will match.
+for (const [id, theme] of Object.entries(THEMES)) {
+  const option = make("option", theme.name);
+  option.value = id;
+  get("theme").append(option);
+}
+get("theme").addEventListener("change", showDeck);
+
 // "Download as PowerPoint"
 get("download").addEventListener("click", async () => {
   const note = (text) => (get("download-message").textContent = text);
@@ -281,7 +219,7 @@ get("download").addEventListener("click", async () => {
   try {
     await loadPowerPointLibrary();
     const libraries = { Library: window.PptxGenJS, Zip: window.JSZip };
-    const file = await makePowerPoint(libraries, { facts, gaps, warnings: checkSums(facts) });
+    const file = await makePowerPoint(libraries, { slides, facts, gaps, theme: THEMES[get("theme").value] });
     const saved = await saveFile(fileName(), file);
     note(saved ? "Done. The speaker notes say where each fact came from." : "");
   } catch {
