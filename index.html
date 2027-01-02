@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  index.html - WHAT IS ON THE PAGE
+  This file holds the words, boxes and buttons. How they look is in
+  src/page/style.css, and what they do is in src/page/page.js.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI opportunity finder</title>
+<meta name="claude:search" content="A tool where a person describes a task they do at work and AI splits it into steps, showing which ones AI could do, which plain code could do, and which need a person. It starts with a verdict on whether a tool is worth building, lists questions about missing details and drafts a one-page plan. Deep green page with a large text box and coloured step labels. Also an AI readiness or workflow analysis tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/page/style.css">
+</head>
+<body>
+
+<!-- ===== TOP: describe the task ===== -->
+<header class="band">
+  <div class="inner">
+    <h1>Where could AI help in your job?</h1>
+    <p>Describe something you do at work, the way you'd explain it to a new coworker.</p>
+
+    <label for="task">Your task</label>
+    <textarea id="task" rows="5" maxlength="4000" placeholder="I start by… then I… and at the end I…"></textarea>
+
+    <div class="row">
+      <button id="find" class="main">Find where AI fits</button>
+      <button id="clear">Start over</button>
+      <label for="example" class="quiet">or try a made-up example</label>
+      <select id="example"><option value="">Choose one</option></select>
+    </div>
+
+    <!-- Messages such as "Claude is reading your task" appear here -->
+    <p id="message" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<!-- ===== BOTTOM: the answer. Hidden until there is one. ===== -->
+<main class="band" id="result" hidden>
+  <div class="inner">
+
+    <section id="verdict">
+      <h2 id="verdict-title" tabindex="-1"></h2>
+      <p id="verdict-reason"></p>
+    </section>
+
+    <section>
+      <h3>Who should do each step</h3>
+      <ol id="steps"></ol>
+    </section>
+
+    <div class="two">
+      <section id="missing-box">
+        <h3>What you didn't say</h3>
+        <p class="quiet">The answer gets better if you add these.</p>
+        <ul id="missing"></ul>
+      </section>
+
+      <section id="plan-box">
+        <h3>A first plan for the tool</h3>
+        <dl id="plan"></dl>
+      </section>
+    </div>
+
+    <section id="held-box">
+      <h3>Held back</h3>
+      <p class="quiet">The AI also said these, but your words don't back them up.</p>
+      <ul id="held"></ul>
+    </section>
+
+    <button id="copy">Copy everything</button>
+    <p class="quiet">This is a draft written by AI. Every step is matched to your own words, but a person should read it before acting on it.</p>
+  </div>
+</main>
+
+<script type="module" src="src/page/page.js"></script>
+</body>
+</html>

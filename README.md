@@ -4,7 +4,7 @@ Two small tools that put AI to work on everyday office tasks, and keep a person 
 
 | Tool | You give it | It gives you | Status |
 | --- | --- | --- | --- |
-| **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | Instructions written, AI answers next |
+| **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | First version built |
 | **Case to Deck** | A written business case | Draft review slides, with every number checked against the page | Simple reader works, slides to come |
 
 The finder is the main tool. Case to Deck is a smaller, separate one, and each works without the other.
@@ -20,7 +20,7 @@ Maria, a made-up employee, types:
 > I read each business case, copy the numbers into slides, check that the total is right, then decide if it's
 > ready for the boss.
 
-This is the kind of answer it's designed to give back:
+This is the kind of answer it's built to give back:
 
 | Step | Who should do it |
 | --- | --- |
@@ -50,11 +50,21 @@ Total investment        $49,500
 Annual savings          MISSING
 ```
 
-## How the AI will run
+### How it keeps the AI honest
 
-The tools will open as a private web page hosted on claude.ai. When someone presses the button, the AI runs
-through the Claude account they're already signed in to, so there is no API key to buy or store. That page is
-the next thing to be built.
+Plain code checks every answer before it's shown:
+
+- A step that doesn't quote the person's own words is held back.
+- So is anything that uses a number the person never gave.
+- A decision always goes to a person, even if the AI says otherwise.
+
+Whatever gets held back is listed on the page, so nothing disappears quietly.
+
+## How the AI runs
+
+The finder opens as a private web page hosted on claude.ai. When someone presses the button, the AI runs
+through the Claude account they're already signed in to, so there is no API key to buy or store. Outside that
+page, the code still opens, but it can't get AI answers.
 
 ## My role
 
@@ -73,10 +83,11 @@ included, under my direction.
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install yet.
+You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install.
 
 | Command | What it does |
 | --- | --- |
+| `npm run page` | Opens the finder's page at http://localhost:8080, without the AI |
 | `npm run finder` | Shows the message the finder will send to the AI about Maria's task |
 | `npm run deck` | Reads a practice business case and lists the facts it found |
 
@@ -86,6 +97,8 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 | --- | --- |
 | `src/finder/` | The AI Opportunity Finder |
 | `src/case-to-deck/` | Case to Deck |
+| `src/shared/` | The AI connection and the source check |
+| `index.html`, `src/page/` | The web page |
 | `tasks/` | Made-up task descriptions for the finder |
 | `cases/` | Made-up business cases for Case to Deck |
 | `docs/` | [Proposal](docs/1-proposal.md), [requirements](docs/2-requirements.md), [design](docs/3-design.md) and [build log](docs/4-build-log.md) |

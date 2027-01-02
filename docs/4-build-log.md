@@ -21,6 +21,7 @@ rebuilds the tool from the start in small pieces.
 - The first version of these documents
 - A second tool, the AI Opportunity Finder: its instructions for the AI, and five made-up tasks with the
   expected answers written down first
+- The finder's first working version: the AI connection, the check on its answers, and a page that starts empty
 
 **Decided**
 
@@ -37,9 +38,11 @@ rebuilds the tool from the start in small pieces.
   period, really aren't there. The page says they are waiting on Finance, so "missing" is the right answer.
 - On the torque tools page, which is written in full sentences, it finds only 1 of 16. That shows why an AI
   reader is needed.
+- With a pretend AI, the finder held back a step nobody wrote and a number nobody gave, and it moved a
+  decision from the AI back to a person. It hasn't been tried with the real AI yet.
 - On the calibration page it finds all 16, but doesn't notice that the total is wrong. A check for that comes later.
 
 **Next**
 
-- Get real answers from the AI on a first version of the page
-- The check that holds back anything the original words don't support
+- Run all five practice tasks with the real AI and compare them with the expected answers
+- Case to Deck on a page of its own

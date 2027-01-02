@@ -2,7 +2,7 @@
 
 Written January 1, 2027. This describes how the pieces fit together. Pieces marked "planned" aren't built yet.
 
-The two tools have their own folders and don't depend on each other. What they will share is the connection to
+The two tools have their own folders and don't depend on each other. What they share is the connection to
 the AI and the check on its answers, because both need the same two things: a way to ask, and a way to make
 sure the answer is backed by the original words.
 
@@ -17,10 +17,12 @@ sure the answer is backed by the original words.
 | Piece | File | Job | Status |
 | --- | --- | --- | --- |
 | Instructions | `src/finder/instructions.js` | The message sent to the AI | Built |
+| The three steps | `src/finder/finder.js` | Builds the message, asks the AI, checks the answer | Built |
+| Answer check | `src/finder/read-answer.js` | Keeps only what it can stand behind, and lists the rest | Built |
 | Terminal command | `src/finder/cli.js` | Opens a task and shows the message | Built |
-| AI connection | to be added | Sends the message through the user's Claude account and gets the answer | Planned |
-| Checker | to be added | Confirms each step is backed by the person's words | Planned |
-| Web page | to be added | A place to type the task and read the answer | Planned |
+| AI connection | `src/shared/ask-ai.js` | Sends the message through the user's Claude account and gets the answer | Built |
+| Source check | `src/shared/source-check.js` | Confirms that words and numbers really came from the person | Built |
+| Web page | `index.html`, `src/page/` | A place to type the task and read the answer | Built |
 
 ## Decisions, and why
 
@@ -31,9 +33,15 @@ is a job for plain code, which is free and gives the same answer every time.
 Sometimes you shouldn't build one, so the finder has to be able to say that.
 
 **No API key needed.** An API key is a paid password that lets code talk to an AI. I didn't want the project to
-depend on one, so the AI will run on a private page hosted on claude.ai, through the account of whoever is
+depend on one, so the AI runs on a private page hosted on claude.ai, through the account of whoever is
 using it. The catch is that the AI only works on that page. The code on GitHub can be read and partly run from
 the terminal, but it can't get AI answers by itself.
+
+**Rules in code, not only in the instructions.** The AI is told not to make up numbers or hand out decisions,
+but being told isn't a guarantee. So plain code checks the same rules again after the answer comes back.
+
+**The AI is handed in from outside.** The finder doesn't know which AI it's talking to. That makes it possible
+to test everything around the AI with a pretend one that always says the same thing.
 
 **Missing details become questions.** If the person doesn't say how often a task happens, the finder asks. A
 made-up number there would make the whole plan unreliable.
