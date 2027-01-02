@@ -11,9 +11,11 @@ import { readWithAI } from "../case-to-deck/ai-reader.js";
 import { amountOf, checkSums } from "../case-to-deck/check-sums.js";
 import { FACTS } from "../case-to-deck/facts.js";
 import { openFile } from "../case-to-deck/open-file.js";
+import { makePowerPoint } from "../case-to-deck/powerpoint.js";
 import { readWithRules } from "../case-to-deck/rules-reader.js";
 import { SLIDES } from "../case-to-deck/slides.js";
 import { PLACES, traceMissing } from "../case-to-deck/trace.js";
+import { saveFile } from "../shared/save-file.js";
 import { whereIs } from "../shared/source-check.js";
 import { get, make, scrollToPart, showMessage } from "./helpers.js";
 
@@ -53,6 +55,7 @@ function textToRead() {
 // ----------------------------------------------------------------------------
 function showSlides(found, heldBack, howItWasRead) {
   facts = found;
+  get("download-message").textContent = "";
   gaps = traceMissing(facts, caseText);
   const warnings = checkSums(facts);
 
@@ -269,6 +272,43 @@ get("no-ai").addEventListener("click", () => {
   say("");
   showSlides(readWithRules(text), [], "Read by plain code, with no AI. It only understands lines written like \u201cEquipment: $48,000\u201d.");
 });
+
+// "Download as PowerPoint"
+get("download").addEventListener("click", async () => {
+  const note = (text) => (get("download-message").textContent = text);
+  get("download").disabled = true;
+  note("Making the file...");
+  try {
+    await loadPowerPointLibrary();
+    const libraries = { Library: window.PptxGenJS, Zip: window.JSZip };
+    const file = await makePowerPoint(libraries, { facts, gaps, warnings: checkSums(facts) });
+    const saved = await saveFile(fileName(), file);
+    note(saved ? "Done. The speaker notes say where each fact came from." : "");
+  } catch {
+    note("The file didn't save. Try again.");
+  } finally {
+    get("download").disabled = false;
+  }
+});
+
+// The library that writes PowerPoint files is large, so the page only gets it
+// the first time someone presses the button
+function loadPowerPointLibrary() {
+  if (window.PptxGenJS) return;
+  return new Promise((done, failed) => {
+    const script = make("script");
+    script.src = "lib/pptxgen.bundle.js";
+    script.onload = done;
+    script.onerror = failed;
+    document.head.append(script);
+  });
+}
+
+// "Calibration due-date tracking" becomes "draft-calibration-due-date-tracking.pptx"
+function fileName() {
+  const title = (facts.title?.value ?? "slides").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60).replace(/^-|-$/g, "");
+  return `draft-${title || "slides"}.pptx`;
+}
 
 // "Clear the box": back to an empty page
 get("clear-case").addEventListener("click", () => {

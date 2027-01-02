@@ -94,6 +94,8 @@ dd { margin: 0 0 12px; }
 #gaps button { all: unset; cursor: pointer; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 #gaps button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
 
+#download { margin: 16px 0 0; }
+
 /* --- The slides. Each one is as wide as its column, and "cqw" is 1% of that
        width, so the words grow and shrink with the slide. A slide gets taller
        if its words don't fit. Slides stay white on dark screens, like paper. --- */
