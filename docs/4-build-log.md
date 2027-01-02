@@ -56,7 +56,29 @@ rebuilds the tool from the start in small pieces.
   ones it can't find. The instructions also limit the reason to what the person said.
 - On the calibration page it finds all 16, but doesn't notice that the total is wrong. A check for that comes later.
 
+## January 2, 2027
+
+**Built**
+
+- Case to Deck opens Word files, and turns table rows into labelled lines
+- Its AI reader, for cases written in full sentences, and the check on every fact the AI gives back
+- Warnings when the costs, the payback period or the dates don't agree
+- Case to Deck's own tab on the page: upload a case, get five draft slides beside it, and click a fact to see
+  the line it came from
+- The first automatic tests, which run with `npm test`
+
+**Checked**
+
+- All five Word files give the same words as their text versions.
+- On the calibration case, it now warns that the costs come to $71,500 while the page says $75,100. The other
+  labelled cases get no warning.
+- With a pretend AI, a number that isn't in the page is held back. So is part of a bigger number, such as $6,000
+  taken from $6,000,000.
+- Found and fixed: the simple reader cut "$1.2 million" down to "$1".
+- Not checked yet: the new AI reader with the real AI.
+
 **Next**
 
+- Run Case to Deck with the real AI, starting with the torque tools case
 - Run the other practice tasks with the real AI and compare them with the expected answers
-- Case to Deck on a page of its own
+- Tests for the finder

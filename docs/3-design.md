@@ -1,6 +1,6 @@
 # Design
 
-Written January 1, 2027. This describes how the pieces fit together. Pieces marked "planned" aren't built yet.
+Written January 1, 2027. Updated January 2, 2027. This describes how the pieces fit together. Pieces marked "planned" aren't built yet.
 
 The two tools have their own folders and don't depend on each other. What they share is the connection to
 the AI and the check on its answers, because both need the same two things: a way to ask, and a way to make
@@ -64,10 +64,13 @@ possible to say which one.
 | --- | --- | --- | --- |
 | Fact list | `src/case-to-deck/facts.js` | Says which 16 facts to look for, and what each looks like | Built |
 | Simple reader | `src/case-to-deck/rules-reader.js` | Finds facts on labelled lines | Built |
-| Terminal command | `src/case-to-deck/cli.js` | Runs the reader and prints the result | Built |
-| AI reader | to be added | Finds facts in full sentences | Planned |
-| Checker | to be added | Confirms each fact is really in the page | Planned |
-| Web page | to be added | Shows the page and the slides side by side | Planned |
+| Terminal command | `src/case-to-deck/cli.js` | Runs the simple reader and prints the result | Built |
+| File opener | `src/case-to-deck/open-file.js` | Gets the words out of a Word or text file | Built |
+| Instructions | `src/case-to-deck/instructions.js` | The message sent to the AI | Built |
+| AI reader and checker | `src/case-to-deck/ai-reader.js` | Finds facts in full sentences, then confirms each one is really in the page | Built |
+| Arithmetic check | `src/case-to-deck/check-sums.js` | Warns when the total, the payback period or the dates don't agree | Built |
+| Slide template | `src/case-to-deck/slides.js` | Says which fact goes on which slide | Built |
+| Web page | `index.html`, `src/page/deck-page.js` | Shows the page and the slides side by side | Built |
 | Tracer | to be added | Names the step that lost a fact | Planned |
 
 ## Decisions, and why
@@ -82,6 +85,12 @@ then look for that line in the page, and a person can too.
 **"Not found" is a real answer.** When there is no value, the reader gives back `null`, which is code for
 "nothing". A gap on a slide is safer than a number nobody can explain.
 
+**Table rows become labelled lines.** In a Word file, costs are usually in a table. A row with "Equipment" and
+"$48,000" becomes "Equipment: $48,000", so both readers can understand it.
+
+**It warns, but never corrects.** When the costs don't add up, the tool can't know if the total is wrong or one
+of the lines is. So it shows both numbers and leaves the choice to a person.
+
 **Plain JavaScript.** I chose one language for the reading, the checking and the web page, because it needs
 very little setup.
 
@@ -94,6 +103,9 @@ new case doesn't touch the last one.
 ## Known limits
 
 - The simple reader only knows the labels in `src/case-to-deck/facts.js`. A new wording has to be added there.
-- It can't read full sentences. That is the reason for the AI reader.
+- The simple reader can't read full sentences. That is the reason for the AI reader.
+- Only Word (.docx) and text files open. A PDF has to be saved as one of those first.
+- The slides have a place for 16 facts. A cost outside the four known lines isn't shown, and can set off the
+  warning about the total.
 - Checking that a number is in the page doesn't prove it is the right number for that slide. A person still
   has to look.

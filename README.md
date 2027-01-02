@@ -5,7 +5,7 @@ Two small tools that put AI to work on everyday office tasks, and keep a person 
 | Tool | You give it | It gives you | Status |
 | --- | --- | --- | --- |
 | **AI Opportunity Finder** | A task at work, described in your own words | Which steps AI can do, which need a person, and whether it's worth building a tool | First version built |
-| **Case to Deck** | A written business case | Draft review slides, with every number checked against the page | Simple reader works, slides to come |
+| **Case to Deck** | A written business case | Draft review slides, with every number checked against the page | First version built |
 
 The finder is the main tool. Case to Deck is a smaller, separate one, and each works without the other.
 
@@ -50,19 +50,28 @@ Total investment        $49,500
 Annual savings          MISSING
 ```
 
-### How it keeps the AI honest
+On the page, a person opens a Word file and gets draft slides beside the business case:
 
-Plain code checks every answer before it's shown:
+- Click any fact on a slide, and the line it came from lights up in the business case.
+- If the costs don't add up to the stated total, a warning says so. The tool never changes the number.
+- The last slide lists what still has to be settled before the review.
+- "Try it without AI" runs a simpler reader, which shows what the AI adds.
+
+## How both tools keep the AI honest
+
+Plain code checks every answer before it's shown. In the finder:
 
 - A step that doesn't quote the person's own words is held back.
 - So is anything that uses a number the person never gave.
 - A decision always goes to a person, even if the AI says otherwise.
 
+In Case to Deck, a fact has to be in the line the AI quoted, and that line has to be in the business case.
+
 Whatever gets held back is listed on the page, so nothing disappears quietly.
 
 ## How the AI runs
 
-The finder opens as a private web page hosted on claude.ai. When someone presses the button, the AI runs
+Both tools are on one private web page hosted on claude.ai. When someone presses the button, the AI runs
 through the Claude account they're already signed in to, so there is no API key to buy or store. Outside that
 page, the code still opens, but it can't get AI answers.
 
@@ -87,9 +96,10 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 
 | Command | What it does |
 | --- | --- |
-| `npm run page` | Opens the finder's page at http://localhost:8080, without the AI |
+| `npm run page` | Opens the page at http://localhost:8080, without the AI |
 | `npm run finder` | Shows the message the finder will send to the AI about Maria's task |
 | `npm run deck` | Reads a practice business case and lists the facts it found |
+| `npm test` | Runs the tests for Case to Deck |
 
 ## What is in each folder
 
@@ -99,6 +109,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 | `src/case-to-deck/` | Case to Deck |
 | `src/shared/` | The AI connection and the source check |
 | `index.html`, `src/page/` | The web page |
+| `test/` | The tests |
 | `tasks/` | Made-up task descriptions for the finder |
 | `cases/` | Made-up business cases for Case to Deck |
 | `docs/` | [Proposal](docs/1-proposal.md), [requirements](docs/2-requirements.md), [design](docs/3-design.md) and [build log](docs/4-build-log.md) |

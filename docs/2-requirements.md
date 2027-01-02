@@ -1,6 +1,6 @@
 # Requirements
 
-Written January 1, 2027. This is the list of what each tool must do. An item is marked "Yes" when it works.
+Written January 1, 2027. Updated January 2, 2027. This is the list of what each tool must do. An item is marked "Yes" when it works.
 
 ## What the AI Opportunity Finder must do
 
@@ -21,18 +21,18 @@ Written January 1, 2027. This is the list of what each tool must do. An item is 
 
 | # | Requirement | Done |
 | --- | --- | --- |
-| R1 | Read a business case from a text file | Yes |
+| R1 | Read a business case from a text file or a Word file | Yes |
 | R2 | Look for 16 facts, such as total investment, payback period and main risk | Yes |
 | R3 | Find facts on lines written as "Label: value", without AI | Yes |
 | R4 | Accept different labels for the same fact, such as "Annual savings" and "Yearly benefit" | Yes |
 | R5 | Keep the line each fact came from, so a person can check it | Yes |
 | R6 | Report a fact as missing instead of guessing | Yes |
-| R7 | Use AI to find facts in pages written in full sentences | No |
-| R8 | Reject any AI answer that isn't backed up by the page | No |
-| R9 | Start empty in a browser, let a person upload a Word or text file, and show it next to the draft slides | No |
+| R7 | Use AI to find facts in pages written in full sentences | Yes |
+| R8 | Reject any AI answer that isn't backed up by the page | Yes |
+| R9 | Start empty in a browser, let a person upload a Word or text file, and show it next to the draft slides | Yes |
 | R10 | Download the slides as a PowerPoint file | No |
 | R11 | For each missing fact, say whether the page, the instructions or the slide template lost it | No |
-| R12 | Warn when the cost lines don't add up to the stated total | No |
+| R12 | Warn when the cost lines don't add up to the stated total | Yes |
 | R13 | Score the tool against practice pages with known answers | No |
 
 ## Rules it must follow

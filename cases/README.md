@@ -4,7 +4,7 @@ Five made-up business cases from an invented company, Larkspur Avionics. Each on
 No real company, person or number is used.
 
 Each case comes in two forms with the same content: a Word file in `word/`, which is what an employee would
-really send, and a plain text file here, which the terminal command can read.
+really send, and a plain text file here. The page and the terminal command can open both.
 
 | Case | What it is about | What it tests |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ really send, and a plain text file here, which the terminal command can read.
 | `coating` | 16 of 16 |
 | `kitting` | 14 of 16, and the other two really aren't in the page |
 | `records` | 16 of 16 |
-| `calibration` | 16 of 16, but it doesn't notice the wrong total yet |
+| `calibration` | 16 of 16, with a warning on the page that the total is wrong |
 | `torque` | 1 of 16 |
 
 Try one yourself from the main project folder:
