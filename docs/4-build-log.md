@@ -40,8 +40,8 @@ rebuilds the tool from the start in small pieces.
   reader is needed.
 - With a pretend AI, the finder held back a step nobody wrote and a number nobody gave, and it moved a
   decision from the AI back to a person.
-- I ran the finder with the real AI for the first time, on Maria's task, and compared it with the answers written
-  down beforehand. It matched: can't decide yet, plain code checks the total, and the decision stays with Maria.
+- I ran the finder with the real AI for the first time, on Maria's task. The answer matched what was written
+  down beforehand: can't decide yet, plain code checks the total, and the decision stays with Maria.
 - One thing to fix: it asked six follow-up questions, which is too many to answer. Now it asks four at most.
 - On the calibration page it finds all 16, but doesn't notice that the total is wrong. A check for that comes later.
 

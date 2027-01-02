@@ -78,7 +78,7 @@ I'm Herby King Hertilien. I directed this project and made the product decisions
 - Every file is commented, so anyone can open it and follow what it does.
 
 I also tested the early Case to Deck prototype by hand, including a case with missing numbers, and ran the
-first version on my own computer. I used Claude, an AI assistant, to write most of the code, prototype
+first version on my own computer. I ran the finder's first test with the real AI, too. I used Claude, an AI assistant, to write most of the code, prototype
 included, under my direction.
 
 ## Run it
