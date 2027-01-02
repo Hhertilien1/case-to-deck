@@ -45,14 +45,23 @@ export const FACTS = [
 //
 // The code between the slashes is a "regular expression", a small search
 // pattern. The ones used here:
-//   \d   any digit, 0 to 9            [\d,]*  any run of digits and commas
-//   \s*  any spaces, or none          ?       the thing before it is optional
-//   \b   the end of a word            i       ignore capital letters
+//   \d    any digit, 0 to 9           \d{3}  exactly three digits
+//   \s*   any spaces, or none         ?      the thing before it is optional
+//   \b    the end of a word           |      or
+//   (?:)  keeps a few things together
+//
+// The "i" means capital letters don't matter. NUMBER is the part that money,
+// months and hours share: 49,500 or 1.5 or 95.
 // ----------------------------------------------------------------------------
+const NUMBER = String.raw`\d+(?:,\d{3})*(?:\.\d+)?`;
+const NUMBER_OR_WORD = String.raw`(?:${NUMBER}|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|eighteen|twenty)\b)`;
+const MONTH = String.raw`(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?`;
+const pattern = (text) => new RegExp(text, "i");
+
 export const VALUE_PATTERNS = {
-  money:  /\$\d[\d,]*/,               // $49,500
-  months: /\d+\s*(months?|years?)\b/i, // 14 months
-  hours:  /\d[\d,]*\s*hours?\b/i,      // 95 hours
-  date:   /(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}/i, // April 5, 2027
-  text:   /\S.*/,                      // any words at all
+  money:  pattern(String.raw`\$\s?${NUMBER}(?:\s?(?:k|m|thousand|million|billion)\b)?`), // $49,500 or $1.2 million
+  months: pattern(String.raw`${NUMBER_OR_WORD}[\s-]*(?:weeks?|months?|years?)\b`), // 14 months
+  hours:  pattern(String.raw`${NUMBER_OR_WORD}[\s-]*(?:hours?|hrs?)\b`),           // 95 hours
+  date:   pattern(String.raw`\b${MONTH}\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?\d{4}\b|\b\d{1,2}\s+${MONTH}\s+\d{4}\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b|\bQ[1-4]\s+\d{4}\b`), // April 5, 2027, or Q3 2027
+  text:   /\S.*/, // any words at all
 };
