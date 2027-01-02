@@ -38,6 +38,19 @@ export const VERDICTS = {
 // six, which is a lot to answer. The code enforces this in read-answer.js.
 export const MOST_QUESTIONS = 4;
 
+// ----------------------------------------------------------------------------
+// BASICS - three facts every verdict depends on
+//
+// The AI has to show the words where the person gave each one. If it can't,
+// plain code asks the question (see read-answer.js). Before this, the AI
+// sometimes asked about things the person had already said.
+// ----------------------------------------------------------------------------
+export const BASICS = {
+  how_often: { question: "How often do you do this?",            example: "every shift, each Friday, weekly, only once" },
+  how_many:  { question: "How many people do this?",             example: "six of us, the three leads, just me" },
+  how_long:  { question: "How long does it take each time?",     example: "about an hour, all morning" },
+};
+
 // Turns one of the lists above into lines of text for the message, such as
 //   - "ai": AI can do this. Use it when it means reading...
 function describe(choices) {
@@ -55,7 +68,7 @@ function describe(choices) {
 export function buildFinderMessage(taskText) {
   return `You help a company find out where AI would be useful. An employee has described a task in their own words.
 
-Do four things:
+Do five things:
 
 1. Break the task into its steps, in order. Include only steps the employee mentions.
 
@@ -67,9 +80,14 @@ ${describe(VERDICTS)}
 
 4. Draft a short plan for the tool. If the verdict is "ask", there is no plan.
 
+5. Find three basic facts. For each one, copy the employee's exact words that give it, or use null if they did not say:
+${Object.entries(BASICS).map(([code, basic]) => `- "${code}": ${basic.question} Words like: ${basic.example}.`).join("\n")}
+
 Rules:
 - For every step, copy the employee's words that it came from, exactly as written, as "quote".
-- Do not guess what they left out. List it as a question under "missing". Always ask how often it happens, how many people do it and how long it takes, unless they said so. Ask at most ${MOST_QUESTIONS} questions, the most useful first.
+- Do not guess what they left out. List it as a question under "missing", the most useful first, ${MOST_QUESTIONS} at most. Leave out the three basic facts, because those are handled separately. Never ask about something they already told you, and never ask them to confirm it.
+- The reason for the verdict may only use facts the employee stated. Do not say the format or checks are the same every time, or that private information is involved, unless they said so.
+- If they told you how often it happens and how many people do it, you have enough to decide. Do not answer "unknown".
 - Do not use any number the employee did not write. Do not work out new ones, such as hours per year.
 - Never give a decision or an approval to AI, even if it looks easy.
 - Keep each part of the plan to one or two short sentences.
@@ -84,6 +102,7 @@ Answer only with JSON in this shape:
   "steps": [
     { "step": "what happens", "who": "ai, tool or person", "why": "a few words", "quote": "their exact words" }
   ],
+  "basics": { "how_often": "their exact words, or null", "how_many": "their exact words, or null", "how_long": "their exact words, or null" },
   "missing": ["a question to ask them"],
   "plan": {
     "name": "a short name for the tool",

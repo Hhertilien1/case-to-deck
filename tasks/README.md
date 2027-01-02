@@ -13,3 +13,4 @@ a person expected, instead of being judged after the fact.
 | `picnic-invite` | One email, written once | Don't build a tool. Just ask AI. |
 | `supplier-complaints` | Sorting and answering problems with parts | Build a tool. AI sorts the notes and drafts the email, plain code does the counting, and the manager decides about the supplier. |
 | `cabinet-shop` | Sorting a pile of job paperwork from four locations | Build a tool. AI reads the papers and matches them to jobs, and plain code lists what is due and what is missing. Calling the location and choosing what to build first stay with the cabinet maker. |
+| `shift-handoff` | Passing news from one shift to the next, described in a rush | Build a tool. AI writes the email, and plain code does the counting. Asking the crew, and deciding if a machine is safe to run, stay with a person. It should ask how long this takes, but not how often or how many people, because those are in the text. |

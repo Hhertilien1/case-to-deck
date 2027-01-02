@@ -11,10 +11,14 @@
 //   2. A number must be one the person gave.
 //   3. A decision always goes to a person, even if the AI says otherwise.
 //   4. "Just ask AI" never comes with a plan to build a tool.
+//   5. How often, how many people and how long are asked about only when the
+//      person really didn't say.
+//   6. "Build a tool" needs a reason to. If the person never said how often or
+//      how many people, it's too early to say that.
 // ============================================================================
 
 import { isBackedBy, numbersNotInSource } from "../shared/source-check.js";
-import { MOST_QUESTIONS, VERDICTS, WHO_DOES_IT } from "./instructions.js";
+import { BASICS, MOST_QUESTIONS, VERDICTS, WHO_DOES_IT } from "./instructions.js";
 
 // Words that mean somebody is making a decision (rule 3)
 const DECISION = /\b(decid|approv|authoriz|sign(s|ed|ing)? off)/i;
@@ -88,11 +92,32 @@ export function readAnswer(answer, taskText) {
   }
 
   // --- The verdict ---------------------------------------------------------
-  const verdict = Object.hasOwn(VERDICTS, answer.verdict) ? answer.verdict : "unknown";
-  const reason = allow(answer.reason, "The reason for the verdict");
+  let verdict = Object.hasOwn(VERDICTS, answer.verdict) ? answer.verdict : "unknown";
+  let reason = allow(answer.reason, "The reason for the verdict");
+
+  // Which of the three basics did the person really give? One word, such as
+  // "weekly", is enough proof here.
+  const said = (code) => isBackedBy(answer.basics?.[code], taskText, 1);
+
+  // Rule 6: no "build a tool" without knowing how often or how many
+  if (verdict === "build" && !said("how_often") && !said("how_many")) {
+    verdict = "unknown";
+    reason = "You didn't say how often you do this or how many people do it, so it's too early to say if a tool is worth building.";
+  }
 
   // --- What the person left out --------------------------------------------
-  const missing = (Array.isArray(answer.missing) ? answer.missing : []).map(clean).filter(Boolean).slice(0, MOST_QUESTIONS);
+  // Rule 5: the three basics come first, and only if the person didn't say
+  const basicQuestions = Object.entries(BASICS)
+    .filter(([code]) => !said(code))
+    .map(([, basic]) => basic.question);
+
+  // Then the AI's own questions, minus any that ask about the basics again
+  const otherQuestions = (Array.isArray(answer.missing) ? answer.missing : [])
+    .map(clean)
+    .filter((question) => question && !/^how (often|long)\b|^how many (people|of you)\b/i.test(question));
+
+  // A one-time job doesn't need follow-up questions about the basics
+  const missing = [...(verdict === "ask" ? [] : basicQuestions), ...otherQuestions].slice(0, MOST_QUESTIONS);
 
   // --- The plan ------------------------------------------------------------
   let plan = null;

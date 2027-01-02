@@ -11,4 +11,5 @@ export const EXAMPLES = [
   { file: "tasks/picnic-invite.txt", name: "A picnic invitation" },
   { file: "tasks/supplier-complaints.txt", name: "Supplier complaints" },
   { file: "tasks/cabinet-shop.txt", name: "A cabinet shop's paperwork" },
+  { file: "tasks/shift-handoff.txt", name: "Handing over to the next shift" },
 ];

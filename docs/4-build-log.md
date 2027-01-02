@@ -19,8 +19,9 @@ rebuilds the tool from the start in small pieces.
 - A simple reader for labelled lines
 - A terminal command that prints what was found
 - The first version of these documents
-- A second tool, the AI Opportunity Finder: its instructions for the AI, and five made-up tasks with the
+- A second tool, the AI Opportunity Finder: its instructions for the AI, and four made-up tasks with the
   expected answers written down first
+- Two more practice tasks: a cabinet shop's paperwork, and a messy shift handoff
 - The finder's first working version: the AI connection, the check on its answers, and a page that starts empty
 
 **Decided**
@@ -48,9 +49,14 @@ rebuilds the tool from the start in small pieces.
   earlier answer had been pasted into the box along with the task.
 - I ran it again with a clean box, and it changed to "build a tool", with the twenty people as the reason.
 - Fix: the page now spots an old answer in the box and asks for it to be cleared before the AI sees it.
+- I ran it on a messy shift handoff task, with the expected answer written first. The verdict and every label
+  matched, including leaving the machine safety call to a person. Two things were wrong: it asked how often and how
+  many people when the text already said so, and it gave a reason the person never mentioned.
+- Fix: the AI must now point to the words that say how often, how many and how long. Plain code asks only about the
+  ones it can't find. The instructions also limit the reason to what the person said.
 - On the calibration page it finds all 16, but doesn't notice that the total is wrong. A check for that comes later.
 
 **Next**
 
-- Run the other four practice tasks with the real AI and compare them with the expected answers
+- Run the other practice tasks with the real AI and compare them with the expected answers
 - Case to Deck on a page of its own

@@ -35,14 +35,16 @@ function tidy(text) {
 //
 // Goes in:   quote, the words the AI says it copied
 //            source, everything the person wrote
+//            fewestWords, how many words it takes to count as proof
 // Comes out: true or false
 // ----------------------------------------------------------------------------
-export function isBackedBy(quote, source) {
+export function isBackedBy(quote, source, fewestWords = 2) {
   // Drop any punctuation the AI added at the ends, such as a full stop.
   const words = tidy(quote).replace(/^[\s"'.,;:]+|[\s"'.,;:]+$/g, "");
 
-  // One word, such as "it", proves nothing, so ask for at least two.
-  if (words.split(" ").length < 2) return false;
+  // One word, such as "it", usually proves nothing, so the normal rule is two.
+  // Sometimes one is enough: "weekly" does say how often something happens.
+  if (!words || words.split(" ").length < fewestWords) return false;
 
   // The quote has to start and end at whole words. Otherwise "art report"
   // would count as being inside "part reports".
